@@ -177,6 +177,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <h2>Các ca trên máy này</h2>
   <div id="caseList"></div>
   <div id="remoteList"></div>
+  <p><button class="btn" type="button" id="homeAbout">Giới thiệu ứng dụng</button></p>
   <h2>Ghi chú phiên bản 0.2</h2>
   <ul class="notes">
     <li>Bản này nhận ảnh JPG/PNG (ảnh chụp hoặc ảnh xuất từ PACS). Ảnh DICOM (.dcm) sẽ được hỗ trợ ở phiên bản sau, kèm xóa tag định danh theo chuẩn DICOM PS3.15.</li>
@@ -187,6 +188,47 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   </ul>
 </section>
 
+<section id="v-about" hidden>
+  <h1>Giới thiệu</h1>
+  <p class="lead">Ca bệnh an toàn · phiên bản 0.2 · 12/2026</p>
+  <p>Ứng dụng giúp bác sĩ chia sẻ ca bệnh lên mạng xã hội cho mục đích <b>giáo dục sức khỏe</b>. Mỗi bài viết có đồng ý của người bệnh, ảnh đã ẩn danh và nội dung bác sĩ đã duyệt.</p>
+  <h2>Dành cho ai</h2>
+  <ul class="notes">
+    <li>Bác sĩ muốn viết bài giáo dục sức khỏe từ ca bệnh thật.</li>
+    <li>Bộ phận truyền thông bệnh viện, phòng khám cần quy trình xin đồng ý và lưu vết rõ ràng.</li>
+  </ul>
+  <h2>6 bước, bước trước xong mới mở bước sau</h2>
+  <ol class="notes">
+    <li><b>Tạo ca:</b> mã ca, chuyên khoa, bác sĩ phụ trách.</li>
+    <li><b>Đồng ý:</b> người bệnh tự tick từng mục và ký tay trên máy.</li>
+    <li><b>Ảnh và ẩn danh:</b> che thông tin ngay trên máy; có công cụ tự dò chữ, mũi tên, khoanh vùng, cắt ảnh.</li>
+    <li><b>Tóm tắt:</b> bác sĩ nhập chẩn đoán, điều trị, kết quả, lời nhắn.</li>
+    <li><b>Claude viết nháp:</b> 3 giọng văn, thẻ tóm tắt, y văn gợi ý; nhận định và lời dặn có ô tick để bác sĩ chọn.</li>
+    <li><b>Bác sĩ duyệt:</b> kiểm tra từ ngữ quảng cáo và thông tin định danh, xác nhận rồi mới xuất bài và thẻ.</li>
+  </ol>
+  <h2>Nguyên tắc</h2>
+  <ul class="notes">
+    <li><b>Đồng ý trước:</b> không có đồng ý thì không có ảnh. Người bệnh có thể rút đồng ý; khi đó các bước sau bị khóa và có nút xóa dữ liệu.</li>
+    <li><b>Ẩn danh trên máy:</b> ảnh gốc không rời thiết bị. Claude chỉ nhận ảnh đã che và tóm tắt không tên, không mã ca.</li>
+    <li><b>AI gợi ý, bác sĩ quyết:</b> chỉ ý bác sĩ tick mới được dùng; bác sĩ chịu trách nhiệm chuyên môn.</li>
+    <li><b>Không quảng cáo:</b> không giá, cam kết kết quả, lời cảm ơn của bệnh nhân hay kêu gọi đặt lịch.</li>
+    <li><b>Lưu vết:</b> mỗi thao tác quan trọng được ghi vào nhật ký của ca.</li>
+  </ul>
+  <h2>Dữ liệu nằm ở đâu</h2>
+  <ul class="notes">
+    <li>Bản xem thử: chỉ trong trình duyệt của máy đang dùng.</li>
+    <li>Bản Google Sheet: trong Sheet và Drive của chính tài khoản cài đặt, chia hai kho: hồ sơ đồng ý (có danh tính) và gói truyền thông (chỉ mã ca).</li>
+  </ul>
+  <h2>Công nghệ</h2>
+  <ul class="notes">
+    <li>Một trang HTML chạy trên điện thoại, không cần cài đặt.</li>
+    <li>Tự dò chữ: tesseract.js, chạy trên máy.</li>
+    <li>Viết nháp: Claude (Anthropic). Lưu trữ: Google Apps Script, Sheet, Drive.</li>
+    <li>Phông chữ Be Vietnam Pro.</li>
+  </ul>
+  <div class="acts"><button class="btn grow" type="button" id="abLegal">Giấy phép · Căn cứ pháp lý · Miễn trừ trách nhiệm</button></div>
+  <p class="note">Công cụ hỗ trợ truyền thông, không phải thiết bị y tế. Góp ý và báo lỗi: gửi cho người quản trị ứng dụng của đơn vị bạn.</p>
+</section>
 <section id="v-legal" hidden>
   <h1>Pháp lý, giấy phép và miễn trừ trách nhiệm</h1>
   <p class="lead">Phiên bản điều khoản 1 · cập nhật 12/2026. Đọc trước khi dùng với dữ liệu người bệnh thật.</p>
@@ -366,7 +408,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="rvDone" hidden></div>
 </section>
 </main>
-<footer class="wrap foot"><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
+<footer class="wrap foot"><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
 
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-label="Che và chú thích ảnh">
   <div class="edbar"><b id="edHint">Kéo ngón tay để vẽ ô đen</b><span id="edInfo"></span></div>
@@ -481,7 +523,7 @@ function doneArr(c){if(!c)return [0,0,0,0,0,0].map(()=>false);const s1=!!(c.code
 function canGo(n){if(n===1)return true;const d=doneArr(cur);return d[n-2]}
 function go(n){if(typeof n==='number'&&!canGo(n)){const d=doneArr(cur);if(cur&&cur.withdrawn&&n>=3)toast('Người bệnh đã rút đồng ý. Các bước sau bị khóa.');else{const k=d.indexOf(false)+1;toast(`Hoàn tất bước ${k} · ${STEPN[k-1]} trước`)}return}view=n;render();scrollTo(0,0)}
 function renderRail(){const d=doneArr(cur);$('#steps').innerHTML=STEPN.map((s,i)=>{const n=i+1;const cls=view===n?'now':d[i]?'done':canGo(n)?'':'lock';return `<li><button type="button" class="${cls}" data-go="${n}" aria-label="Bước ${n}: ${s}${canGo(n)?'':' (đang khóa)'}"${view===n?' aria-current="step"':''}><i>${d[i]&&view!==n?'✓':n}</i><span>${s}</span></button></li>`}).join('');$('#barFill').style.width=(d.filter(Boolean).length/6*100)+'%'}
-function render(){$$('main>section').forEach(s=>s.hidden=s.id!=='v-'+view);const inCase=typeof view==='number';$('#rail').hidden=!inCase;$('#toHome').hidden=view==='home';$('#hdCode').hidden=!(inCase&&cur);if(cur)$('#hdCode').textContent=cur.code;if(inCase)renderRail();({home:rHome,legal:rLegal,1:r1,2:r2,3:r3,4:r4,5:r5,6:r6})[view]()}
+function render(){$$('main>section').forEach(s=>s.hidden=s.id!=='v-'+view);const inCase=typeof view==='number';$('#rail').hidden=!inCase;$('#toHome').hidden=view==='home';$('#hdCode').hidden=!(inCase&&cur);if(cur)$('#hdCode').textContent=cur.code;if(inCase)renderRail();({home:rHome,legal:rLegal,about:()=>{},1:r1,2:r2,3:r3,4:r4,5:r5,6:r6})[view]()}
 
 /* ---------- home ---------- */
 function statusOf(c){const d=doneArr(c);if(c.withdrawn)return 'Đã rút đồng ý';if(d[5])return 'Đã duyệt';const k=d.indexOf(false)+1;return `Đang ở bước ${k}/6 · ${STEPN[k-1]}`}
@@ -869,7 +911,7 @@ function rLegal(){const t=LS.get('cb-dieukhoan',null);$('#lgAccept').hidden=term
  const gas=!!(window.google&&google.script&&google.script.run);if(gas)$$('#v-legal a.lf').forEach(a=>{a.href=a.href.includes('core')?'https://github.com/naptha/tesseract.js-core/blob/master/LICENSE':a.href.includes('worker')?'https://github.com/naptha/tesseract.js':'https://github.com/naptha/tesseract.js/blob/master/LICENSE.md'})}
 function acceptTerms(){LS.set('cb-dieukhoan',{v:TERMS_V,at:Date.now()})}
 $('#lgGo').onclick=()=>{if(!$('#lgOk').checked){toast('Hãy tích ô đồng ý điều khoản');return}acceptTerms();toast('Đã ghi nhận. Bạn có thể bắt đầu.');go('home')};
-$('#toLegal').onclick=()=>go('legal');
+$('#toLegal').onclick=()=>go('legal');$('#toAbout').onclick=()=>go('about');$('#abLegal').onclick=()=>go('legal');$('#homeAbout').onclick=()=>go('about');
 async function termsGate(){while(!termsOk()){const r=await dialog(`<h2 style="margin-top:0">Trước khi dùng</h2><ul class="notes" style="margin:0 0 10px"><li>Đây là công cụ hỗ trợ truyền thông giáo dục sức khỏe, không phải thiết bị y tế. AI chỉ gợi ý nhận định, lời dặn; bác sĩ tick chọn và chịu trách nhiệm.</li><li>Gợi ý của AI và công cụ tự dò chữ có thể sai hoặc sót: bác sĩ phải tự kiểm tra và chịu trách nhiệm khi duyệt.</li><li>Mẫu đồng ý dựng theo Luật BVDLCN 91/2025 và các luật liên quan, cần pháp chế đơn vị rà soát.</li><li>Ứng dụng dùng thư viện mã nguồn mở theo giấy phép Apache-2.0, MIT, OFL.</li></ul><label class="ck"><input type="checkbox" id="dkOk"><span>Tôi đã đọc và đồng ý với điều khoản sử dụng và miễn trừ trách nhiệm.</span></label>`,[['Đọc đầy đủ','full'],['Đồng ý',true,'pri']]);
  if(r==='full'){go('legal');return false}if($('#dkOk').checked){acceptTerms();return true}toast('Hãy tích ô đồng ý trước')}return true}
 
