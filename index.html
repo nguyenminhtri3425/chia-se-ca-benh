@@ -370,7 +370,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <h1>Bước 5 · Claude viết nháp</h1>
   <div id="aiSend" class="okbox"></div>
   <details id="vpBox" class="vp"><summary><b>Văn phong của bác sĩ</b> · <span id="vpCount"></span></summary>
-    <p class="note">Dán hoặc tải lên (.txt) các bài bác sĩ đã đăng. Claude học giọng văn, cách xưng hô, mở bài, kết bài; không chép nội dung. Xóa tên, ngày, mã bệnh nhân trong bài cũ trước khi lưu. Bài lưu trên máy này, theo tên bác sĩ ở bước 1.</p>
+    <p class="note">Dán hoặc tải lên (.txt) các bài bác sĩ đã đăng. Claude học giọng văn, cách xưng hô, mở bài, kết bài; không chép nội dung. Xóa tên, ngày, mã bệnh nhân trong bài cũ trước khi lưu. Bài lưu theo tên bác sĩ ở bước 1: trên máy này, và trong tab VanPhong của Google Sheet khi đã kết nối (dùng chung mọi máy).</p>
     <textarea id="vpText" rows="5" placeholder="Dán một bài cũ vào đây (từ Facebook, Word…)"></textarea>
     <div class="acts" style="margin:8px 0"><button class="btn" id="vpAdd" type="button">Lưu bài này</button><label class="btn" for="vpFile" style="cursor:pointer">Tải tệp .txt</label><input type="file" id="vpFile" accept=".txt,.md,text/plain" multiple hidden></div>
     <ul class="pick" id="vpList"></ul>
@@ -796,19 +796,25 @@ function facts(c){const s=c.summary,sc=c.scope;return [`Chuyên khoa: ${c.specia
 function aiImages(c){return c.scope.ai?c.images.slice(0,4):[]}
 const VPK='cb-vanphong';
 function vpKey(){return String(cur&&cur.doctor||'').trim().toLowerCase()||'_'}
-function vpList(){return(LS.get(VPK,{})[vpKey()]||[]).filter(v=>v&&v.t)}
+function vpList(){return(LS.get(VPK,{})[vpKey()]||[]).filter(v=>v&&v.t).map(v=>v.id?v:Object.assign(v,{id:uid()}))}
 function vpSet(l){const a=LS.get(VPK,{});a[vpKey()]=l;LS.set(VPK,a)}
 function vpOn(){return vpList().length>0&&$('#vpUse').checked}
 function vpRender(){const l=vpList();$('#vpCount').textContent=l.length?`${l.length} bài cũ của ${cur.doctor||'bác sĩ'}`:'chưa có bài cũ';$('#vpUseL').hidden=!l.length;
  $('#vpList').innerHTML=l.map((v,i)=>`<li><div style="display:flex;gap:8px;align-items:flex-start"><span style="flex:1;font-size:14px">${esc(v.t.slice(0,160))}${v.t.length>160?'…':''}<span class="why">${v.t.length} ký tự · lưu ${fmt(v.at)}</span></span><button class="btn" type="button" data-vpdel="${i}">Xóa</button></div></li>`).join('')}
 async function vpAddText(t){t=String(t||'').replace(/\r/g,'').trim();if(t.length<80){toast('Bài quá ngắn (cần ít nhất 80 ký tự)');return false}t=t.slice(0,6000);
  const hit=scan(t,ID);if(hit.length&&!await ask('Bài cũ có thể còn thông tin định danh: <b>'+esc([...new Set(hit.map(h=>h.txt))].slice(0,5).join(', '))+'</b>. Nên xóa trước khi lưu. Vẫn lưu?','Vẫn lưu','warn'))return false;
- const l=vpList();if(l.some(v=>v.t===t)){toast('Bài này đã lưu rồi');return false}l.unshift({t,at:Date.now()});vpSet(l.slice(0,12));log(cur,'Lưu một bài cũ của bác sĩ để học văn phong');save();r5();return true}
+ const l=vpList();if(l.some(v=>v.t===t)){toast('Bài này đã lưu rồi');return false}const it={id:uid(),t,at:Date.now()};l.unshift(it);vpSet(l.slice(0,12));log(cur,'Lưu một bài cũ của bác sĩ để học văn phong');save();r5();
+ if(GS&&cloud.ok)gcall('vpAdd',Object.assign({who:cur.doctor},it)).catch(e=>toast('Chưa lưu được bài cũ lên Sheet: '+(e.message||e)));return true}
+const vpSynced={};
+async function vpSync(force){if(!GS||!cloud.ok||!cur||!cur.doctor)return;const k=vpKey();if(vpSynced[k]&&!force)return;vpSynced[k]=1;
+ try{const remote=await gcall('vpList',{who:cur.doctor})||[],loc=vpList(),seen=new Set(remote.map(v=>v.id)),texts=new Set(remote.map(v=>v.t));
+  for(const v of loc)if(!seen.has(v.id)&&!texts.has(v.t)){try{await gcall('vpAdd',Object.assign({who:cur.doctor},v))}catch(e){}}
+  const all=[...remote,...loc.filter(v=>!seen.has(v.id)&&!texts.has(v.t))].sort((a,b)=>b.at-a.at).slice(0,12);if(cur&&vpKey()===k){vpSet(all);if(view===5)r5()}}catch(e){vpSynced[k]=0}}
 $('#vpAdd').onclick=async()=>{if(await vpAddText($('#vpText').value)){$('#vpText').value='';toast('Đã lưu bài cũ')}};
 $('#vpFile').onchange=async e=>{let k=0;for(const f of [...e.target.files]){if(f.size>300000){toast(f.name+' quá lớn');continue}if(await vpAddText(await f.text()))k++}e.target.value='';if(k)toast(`Đã lưu ${k} bài cũ`)};
-$('#vpList').addEventListener('click',e=>{const b=e.target.closest('[data-vpdel]');if(!b)return;const l=vpList();l.splice(+b.dataset.vpdel,1);vpSet(l);r5()});
+$('#vpList').addEventListener('click',e=>{const b=e.target.closest('[data-vpdel]');if(!b)return;const l=vpList(),[d]=l.splice(+b.dataset.vpdel,1);vpSet(l);r5();if(d&&GS&&cloud.ok)gcall('vpDel',{id:d.id,who:cur.doctor}).catch(()=>toast('Chưa xóa được trên Sheet'))});
 $('#vpUse').onchange=()=>r5();
-function r5(){const n=aiImages(cur).length;vpRender();const nv=vpOn()?Math.min(3,vpList().length):0;$('#aiSend').innerHTML=`<b>Gửi cho Claude:</b> tóm tắt ca (không tên, không mã ca)${n?`, ${n} ảnh đã ẩn danh`:''}${nv?`, ${nv} bài cũ của bác sĩ (để học văn phong)`:''}.${cur.scope.ai?'':' Không gửi ảnh vì người bệnh không đồng ý cho AI xử lý ảnh.'} Claude gợi ý nhận định và lời dặn để bác sĩ tick chọn; chỉ ý được tick mới vào bài.${GS?' Bản Google Sheet gửi yêu cầu từ Apps Script tới Claude API.':''}`;
+function r5(){const n=aiImages(cur).length;vpRender();vpSync();const nv=vpOn()?Math.min(3,vpList().length):0;$('#aiSend').innerHTML=`<b>Gửi cho Claude:</b> tóm tắt ca (không tên, không mã ca)${n?`, ${n} ảnh đã ẩn danh`:''}${nv?`, ${nv} bài cũ của bác sĩ (để học văn phong)`:''}.${cur.scope.ai?'':' Không gửi ảnh vì người bệnh không đồng ý cho AI xử lý ảnh.'} Claude gợi ý nhận định và lời dặn để bác sĩ tick chọn; chỉ ý được tick mới vào bài.${GS?' Bản Google Sheet gửi yêu cầu từ Apps Script tới Claude API.':''}`;
  if(cur.ai)showAI();$('#s5Go').disabled=!cur.post}
 async function shrinkUrl(u,max){const im=await loadImg(u);const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88)}
 async function shrink(u,max){const im=await loadImg(u);const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.88))}

@@ -44,6 +44,7 @@ Mỗi lần sửa code: **Deploy > Manage deployments > ✏️ > Version: New ve
 | Ảnh đã ẩn danh | Drive › AnhAnDanh › mã ca, và tab Anh | Theo quyền thư mục Drive |
 | Tóm tắt, bài đã duyệt, kênh đã đăng | Tab GoiTruyenThong | Người được chia sẻ Sheet |
 | Ai làm gì, lúc nào | Tab NhatKy | Người được chia sẻ Sheet |
+| Bài cũ của bác sĩ (học văn phong) | Tab VanPhong (Code.gs tự tạo khi cần) và trình duyệt | Người được chia sẻ Sheet |
 | Gửi Claude ở bước 5 | Tóm tắt không tên, không mã ca; ảnh ẩn danh chỉ khi người bệnh đồng ý cho AI (Sheet kiểm lại) | Anthropic API |
 
 Ảnh gốc không bao giờ rời điện thoại: app vẽ lại ảnh (xoá EXIF/GPS) và che xong mới gửi lên.

@@ -12,7 +12,7 @@
  *  - Claude chỉ nhận tóm tắt không tên, không mã ca, và ảnh ẩn danh khi người bệnh đồng ý.
  */
 
-const SH = { CFG: 'CaiDat', DY: 'HoSoDongY', GT: 'GoiTruyenThong', ANH: 'Anh', LOG: 'NhatKy' };
+const SH = { CFG: 'CaiDat', DY: 'HoSoDongY', GT: 'GoiTruyenThong', ANH: 'Anh', LOG: 'NhatKy', VP: 'VanPhong' };
 const HEAD = {
   CaiDat: ['Khoa', 'GiaTri', 'GhiChu'],
   HoSoDongY: ['MaCa', 'ChuyenKhoa', 'BacSi', 'HoTenNguoiBenh', 'NamSinh', 'NguoiKy', 'LyDoDaiDien', 'HoTenDaiDien', 'QuanHe',
@@ -21,7 +21,8 @@ const HEAD = {
   GoiTruyenThong: ['MaCa', 'ChuyenKhoa', 'BacSi', 'TaoLuc', 'TrangThai', 'Tuoi', 'Gioi', 'ChanDoan', 'DieuTri', 'KetQua',
     'ThongDiep', 'BaiDuyet', 'KenhDuyet', 'DuyetLuc', 'DaDang', 'CanGoBai', 'DaGoLuc'],
   Anh: ['MaCa', 'FileId', 'Loai', 'Nhan', 'SoOChe', 'TaiLenLuc', 'Link'],
-  NhatKy: ['ThoiGian', 'MaCa', 'NguoiThucHien', 'HanhDong']
+  NhatKy: ['ThoiGian', 'MaCa', 'NguoiThucHien', 'HanhDong'],
+  VanPhong: ['Id', 'BacSi', 'NoiDung', 'LuuLuc']
 };
 const CFG_ROWS = [
   ['MA_BI_MAT', '', 'Chuỗi bí mật app gửi kèm mỗi lần lưu. Tự tạo nếu để trống. Đổi mã = mọi máy phải nhập lại.'],
@@ -168,8 +169,35 @@ function api(token, action, p) {
     case 'getCase': return getCase_(p);
     case 'getConsent': return getConsent_(p);
     case 'claude': return claude_(p);
+    case 'vpList': return vpList_(p);
+    case 'vpAdd': return vpAdd_(p);
+    case 'vpDel': return vpDel_(p);
   }
   throw new Error('Không rõ thao tác: ' + action);
+}
+
+/* ---------------- Văn phong: bài cũ của bác sĩ (tab VanPhong) ---------------- */
+// Bài đã đăng của chính bác sĩ, dùng để Claude học văn phong. Không chứa thông tin người bệnh.
+function vpKey_(who) { return String(who || '').trim().toLowerCase(); }
+function vpList_(p) {
+  const k = vpKey_(p.who);
+  return table_(SH.VP).rows.filter(function (r) { return vpKey_(r.BacSi) === k && r.NoiDung; })
+    .map(function (r) { return { id: String(r.Id), t: String(r.NoiDung), at: ms_(r.LuuLuc) }; })
+    .sort(function (a, b) { return b.at - a.at; }).slice(0, 12);
+}
+function vpAdd_(p) {
+  const t = String(p.t || '').slice(0, 6000), id = String(p.id || Utilities.getUuid());
+  if (t.length < 80) throw new Error('Bài quá ngắn');
+  if (table_(SH.VP).rows.some(function (r) { return String(r.Id) === id || (vpKey_(r.BacSi) === vpKey_(p.who) && String(r.NoiDung) === t); })) return { ok: true, id: id, dup: true };
+  append_(SH.VP, { Id: id, BacSi: String(p.who || ''), NoiDung: t, LuuLuc: p.at ? new Date(p.at) : new Date() });
+  log_('', p.who, 'Lưu một bài cũ để học văn phong');
+  return { ok: true, id: id };
+}
+function vpDel_(p) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SH.VP);
+  const r = table_(SH.VP).rows.find(function (x) { return String(x.Id) === String(p.id); });
+  if (r) { sh.deleteRow(r._row); log_('', p.who, 'Xóa một bài cũ học văn phong'); }
+  return { ok: true };
 }
 
 function createCase_(p) {
