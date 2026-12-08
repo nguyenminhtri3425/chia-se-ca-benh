@@ -1,7 +1,8 @@
 /**
  * CA BỆNH AN TOÀN – GOOGLE SHEET + APPS SCRIPT
  * Dán file này vào Apps Script của Google Sheet "Ca bệnh an toàn – Dữ liệu" (Extensions > Apps Script).
- * Cần thêm file HTML tên "Index" (dán nội dung index.html của repo chia-se-ca-benh).
+ * Giao diện được đọc từ file "Index.html" cùng thư mục Drive với Sheet (không cần dán Index vào đây).
+ * Nếu muốn, vẫn có thể thêm file HTML tên "Index" trong dự án này làm bản dự phòng.
  *
  * Nguyên tắc (theo tài liệu Mindset):
  *  - Mọi yêu cầu đi qua api() và phải có MA_BI_MAT ở tab CaiDat.
@@ -36,9 +37,33 @@ const CLIN_TXT = { mask: 'Có, phải che mặt', nomask: 'Có, không cần che
 function doGet() {
   // Lần đầu mở link /exec: tự tạo các tab và mã bí mật nếu chưa chạy "Cài đặt lần đầu".
   try { if (!cfgGet_('MA_BI_MAT')) ensure_(); } catch (e) { try { ensure_(); } catch (e2) {} }
-  return HtmlService.createHtmlOutputFromFile('Index')
+  const html = indexTuThuMuc_();
+  let out;
+  if (html) out = HtmlService.createHtmlOutput(html);
+  else {
+    try { out = HtmlService.createHtmlOutputFromFile('Index'); }
+    catch (e) { out = HtmlService.createHtmlOutput('<p style="font:16px sans-serif;padding:20px">Không tìm thấy file <b>Index.html</b> trong thư mục Drive chứa Sheet này. Đặt file Index.html vào cùng thư mục với Sheet rồi tải lại trang.</p>'); }
+  }
+  return out
     .setTitle('Ca bệnh an toàn')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
+}
+
+/**
+ * Đọc giao diện từ file "Index.html" nằm CÙNG THƯ MỤC DRIVE với Sheet này (bản mới nhất, không tính thùng rác).
+ * Nhờ vậy chỉ cần dán Code.gs một lần; khi Index.html trong thư mục được cập nhật, web app tự dùng bản mới.
+ * Không thấy file thì dùng file HTML "Index" trong dự án Apps Script (nếu có).
+ */
+function indexTuThuMuc_() {
+  try {
+    const parents = DriveApp.getFileById(SpreadsheetApp.getActive().getId()).getParents();
+    let best = null;
+    while (parents.hasNext()) {
+      const it = parents.next().searchFiles("title = 'Index.html' and trashed = false");
+      while (it.hasNext()) { const f = it.next(); if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f; }
+    }
+    return best ? best.getBlob().getDataAsString('UTF-8') : null;
+  } catch (e) { return null; }
 }
 
 function onOpen() {

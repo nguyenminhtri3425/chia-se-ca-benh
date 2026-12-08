@@ -13,7 +13,7 @@ Sheet **"Ca bệnh an toàn – Dữ liệu"** đã có sẵn trong thư mục D
 
 1. Trong Sheet: **Extensions > Apps Script**.
 2. Xoá code có sẵn trong `Code.gs`, dán nội dung [`apps-script/Code.gs`](apps-script/Code.gs).
-3. Bấm **+ > HTML**, đặt tên `Index` (chữ I hoa), dán toàn bộ [`index.html`](index.html).
+3. Không cần dán giao diện: Code.gs tự đọc file `Index.html` nằm **cùng thư mục Drive với Sheet** (bản mới nhất). Chỉ cần đặt `index.html` của repo vào thư mục đó với tên `Index.html`. (Tùy chọn: thêm file **+ > HTML** tên `Index` làm bản dự phòng.)
 4. Bấm **Save**.
 
 ## 3. Cài đặt lần đầu
