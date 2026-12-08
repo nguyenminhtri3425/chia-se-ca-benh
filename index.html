@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#85CED1">
 <title>Ca bệnh an toàn</title>
+<script>/* Hiện lỗi JavaScript lên màn hình để dễ báo lỗi (nhất là bản chạy trên Google Apps Script) */
+window.__errs=0;function __showErr(m){if(window.__errs++>4)return;var d=document.getElementById('jsErr');if(!d){d=document.createElement('div');d.id='jsErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;font:13px/1.45 system-ui,sans-serif;padding:10px 12px;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?'\n':'Có lỗi, chụp màn hình này gửi người hỗ trợ:\n')+m}
+window.addEventListener('error',function(e){__showErr((e.message||'Lỗi')+(e.lineno?' · dòng '+e.lineno+':'+(e.colno||''):''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;__showErr('Promise: '+(r&&(r.stack||r.message)||r))});</script>
 <meta name="claude:search" content="Ứng dụng di động tiếng Việt giúp bác sĩ đưa hình ảnh ca bệnh lên truyền thông theo 6 bước có khóa: tạo ca với mã ẩn danh, lấy đồng ý của người bệnh bằng checklist và chữ ký tay trên màn hình, che thông tin trên ảnh ngay trên máy (có tự dò chữ, mũi tên, khoanh, cắt ảnh), nhập tóm tắt, nhờ Claude viết nháp bài và thẻ tóm tắt kiểu poster, rồi bác sĩ duyệt. Có trang giấy phép mã nguồn mở, căn cứ pháp lý và miễn trừ trách nhiệm. Giao diện trắng sạch và xanh aqua (Pantone Aqua Splash) kiểu phòng khám, có thanh tiến trình. Giống công cụ quản lý đồng ý (consent) và ẩn danh ảnh y khoa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,7 +420,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="rvDone" hidden></div>
 </section>
 </main>
-<footer class="wrap foot"><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
+<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3 · 08/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
 
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-label="Che và chú thích ảnh">
   <div class="edbar"><b id="edHint">Kéo ngón tay để vẽ ô đen</b><span id="edInfo"></span></div>
@@ -482,7 +486,7 @@ const FOOT='Hình ảnh được sử dụng với sự đồng ý của ngườ
 
 /* ---------- storage: two separate stores ---------- */
 const mem={cases:new Map(),consents:new Map()};let idb=null;
-function openDB(){return new Promise(res=>{try{const r=indexedDB.open('ca-benh-an-toan',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cases',{keyPath:'id'});d.createObjectStore('consents',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+function openDB(){return new Promise(res=>{setTimeout(()=>res(null),4000);try{const r=indexedDB.open('ca-benh-an-toan',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('cases',{keyPath:'id'});d.createObjectStore('consents',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
 function put(st,o){mem[st].set(o.id,o);if(!idb)return;try{idb.transaction(st,'readwrite').objectStore(st).put(o)}catch(e){}}
 function del(st,id){mem[st].delete(id);if(!idb)return;try{idb.transaction(st,'readwrite').objectStore(st).delete(id)}catch(e){}}
 function all(st){return new Promise(res=>{if(!idb)return res([]);try{const r=idb.transaction(st).objectStore(st).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])}catch(e){res([])}})}
@@ -973,7 +977,7 @@ async function termsGate(){while(!termsOk()){const r=await dialog(`<h2 style="ma
 
 /* ---------- boot ---------- */
 window.addEventListener('resize',()=>{if(ed){fitEd()}});
-async function init(d){idb=await openDB();if(!idb)$('#storeWarn').hidden=false;
+async function init(d){$('#appVer').textContent+=GS?' · chạy trên Google Sheet':' · bản xem thử';idb=await openDB();if(!idb)$('#storeWarn').hidden=false;
  for(const c of await all('cases')){for(const i of c.images||[])delete i.pushing;mem.cases.set(c.id,c)}for(const k of await all('consents'))mem.consents.set(k.id,k);
  if(d&&d.curId&&mem.cases.has(d.curId)){cur=mem.cases.get(d.curId);view=d.view||'home';if(typeof view==='number'&&!canGo(view))view='home'}
  render();if(cloud.on){setSync();connect()}if(!termsOk())termsGate()}
