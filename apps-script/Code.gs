@@ -1,7 +1,7 @@
 /**
  * CA BỆNH AN TOÀN – GOOGLE SHEET + APPS SCRIPT
  * Dán file này vào Apps Script của Google Sheet "Ca bệnh an toàn – Dữ liệu" (Extensions > Apps Script).
- * Cần thêm file HTML tên "Index" (dán nội dung ca-benh/index.html).
+ * Cần thêm file HTML tên "Index" (dán nội dung index.html của repo chia-se-ca-benh).
  *
  * Nguyên tắc (theo tài liệu Mindset):
  *  - Mọi yêu cầu đi qua api() và phải có MA_BI_MAT ở tab CaiDat.
@@ -34,6 +34,8 @@ const CLIN_TXT = { mask: 'Có, phải che mặt', nomask: 'Có, không cần che
 
 /* ---------------- Web app ---------------- */
 function doGet() {
+  // Lần đầu mở link /exec: tự tạo các tab và mã bí mật nếu chưa chạy "Cài đặt lần đầu".
+  try { if (!cfgGet_('MA_BI_MAT')) ensure_(); } catch (e) { try { ensure_(); } catch (e2) {} }
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('Ca bệnh an toàn')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
