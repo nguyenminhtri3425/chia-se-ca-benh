@@ -505,7 +505,8 @@ async function loadRemote(){const box=$('#remoteList');if(!cloud.ok){box.innerHT
 
 /* ---------- ui helpers ---------- */
 let tT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>t.hidden=true,3200)}
-function dialog(html,buttons){return new Promise(res=>{$('#dlgBody').innerHTML=html;const a=$('#dlgActs');a.innerHTML='';buttons.forEach(([lab,val,cls])=>{const b=document.createElement('button');b.type='button';b.className='btn grow '+(cls||'');b.textContent=lab;b.onclick=()=>{$('#dlg').hidden=true;res(val)};a.appendChild(b)});$('#dlg').hidden=false})}
+let dlgQ=Promise.resolve();
+function dialog(html,buttons){const p=dlgQ.then(()=>new Promise(res=>{$('#dlgBody').innerHTML=html;const a=$('#dlgActs');a.innerHTML='';buttons.forEach(([lab,val,cls])=>{const b=document.createElement('button');b.type='button';b.className='btn grow '+(cls||'');b.textContent=lab;b.onclick=()=>{$('#dlg').hidden=true;res(val)};a.appendChild(b)});$('#dlg').hidden=false}));dlgQ=p.catch(()=>{});return p}
 const ask=(msg,ok='Đồng ý',cls='pri')=>dialog(`<p style="margin:0">${msg}</p>`,[['Hủy',false],[ok,true,cls]]);
 function d2b(u){const [h,b]=u.split(',');const mime=h.match(/:(.*?);/)[1];const s=atob(b);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:mime})}
 async function saveFile(name,dataUrl){const dl=await getDl();if(dl){try{await dl.save({filename:name,data:d2b(dataUrl)});toast('Đã gửi lệnh lưu '+name);return}catch(e){if(e&&e.code&&/declin|cancel/i.test(e.code+''))return}}
@@ -912,8 +913,8 @@ function rLegal(){const t=LS.get('cb-dieukhoan',null);$('#lgAccept').hidden=term
 function acceptTerms(){LS.set('cb-dieukhoan',{v:TERMS_V,at:Date.now()})}
 $('#lgGo').onclick=()=>{if(!$('#lgOk').checked){toast('Hãy tích ô đồng ý điều khoản');return}acceptTerms();toast('Đã ghi nhận. Bạn có thể bắt đầu.');go('home')};
 $('#toLegal').onclick=()=>go('legal');$('#toAbout').onclick=()=>go('about');$('#abLegal').onclick=()=>go('legal');$('#homeAbout').onclick=()=>go('about');
-async function termsGate(){while(!termsOk()){const r=await dialog(`<h2 style="margin-top:0">Trước khi dùng</h2><ul class="notes" style="margin:0 0 10px"><li>Đây là công cụ hỗ trợ truyền thông giáo dục sức khỏe, không phải thiết bị y tế. AI chỉ gợi ý nhận định, lời dặn; bác sĩ tick chọn và chịu trách nhiệm.</li><li>Gợi ý của AI và công cụ tự dò chữ có thể sai hoặc sót: bác sĩ phải tự kiểm tra và chịu trách nhiệm khi duyệt.</li><li>Mẫu đồng ý dựng theo Luật BVDLCN 91/2025 và các luật liên quan, cần pháp chế đơn vị rà soát.</li><li>Ứng dụng dùng thư viện mã nguồn mở theo giấy phép Apache-2.0, MIT, OFL.</li></ul><label class="ck"><input type="checkbox" id="dkOk"><span>Tôi đã đọc và đồng ý với điều khoản sử dụng và miễn trừ trách nhiệm.</span></label>`,[['Đọc đầy đủ','full'],['Đồng ý',true,'pri']]);
- if(r==='full'){go('legal');return false}if($('#dkOk').checked){acceptTerms();return true}toast('Hãy tích ô đồng ý trước')}return true}
+async function termsGate(){while(!termsOk()){const r=await dialog(`<h2 style="margin-top:0">Trước khi dùng</h2><ul class="notes" style="margin:0 0 10px"><li>Đây là công cụ hỗ trợ truyền thông giáo dục sức khỏe, không phải thiết bị y tế. AI chỉ gợi ý nhận định, lời dặn; bác sĩ tick chọn và chịu trách nhiệm.</li><li>Gợi ý của AI và công cụ tự dò chữ có thể sai hoặc sót: bác sĩ phải tự kiểm tra và chịu trách nhiệm khi duyệt.</li><li>Mẫu đồng ý dựng theo Luật BVDLCN 91/2025 và các luật liên quan, cần pháp chế đơn vị rà soát.</li><li>Ứng dụng dùng thư viện mã nguồn mở theo giấy phép Apache-2.0, MIT, OFL.</li></ul><label class="ck"><input type="checkbox" id="dkOk"><span>Tôi đã đọc và đồng ý với điều khoản sử dụng và miễn trừ trách nhiệm.</span></label>`,[['Giới thiệu','about'],['Đọc đầy đủ','full'],['Đồng ý',true,'pri']]);
+ if(r==='full'||r==='about'){go(r==='full'?'legal':'about');return false}if($('#dkOk').checked){acceptTerms();return true}toast('Hãy tích ô đồng ý trước')}return true}
 
 /* ---------- boot ---------- */
 window.addEventListener('resize',()=>{if(ed){fitEd()}});
