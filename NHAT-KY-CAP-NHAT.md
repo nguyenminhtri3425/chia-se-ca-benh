@@ -8,7 +8,44 @@ Phiên bản đang chạy hiện ở chân trang ứng dụng.
 > - Chỉ đổi **Index.html**: không cần làm gì. Web app tự đọc bản mới nhất trong thư mục Drive; đóng hẳn tab rồi mở lại link `/exec`.
 > - Có đổi **Code.gs**: dán lại Code.gs vào Apps Script (Tiện ích mở rộng › Apps Script), Lưu, rồi Triển khai › Quản lý bản triển khai › Phiên bản mới.
 
+## Ghi nhớ dự án (đọc trước khi làm tiếp)
+
+Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
+
+**Dự án này là "Chia sẻ ca bệnh" (Ca bệnh an toàn).** Nó hoàn toàn tách biệt với dự án **quầy gọi món**: khác repo GitHub, khác thư mục Drive. Không sửa chéo, không lưu file của dự án này sang dự án kia.
+
+| Thứ | Ở đâu |
+|---|---|
+| Repo GitHub | `nguyenminhtri3425/chia-se-ca-benh` (công khai). Nhánh chính `main`; nhánh làm việc `claude/nhan-dinh-ai`, gộp vào `main` sau mỗi lần sửa. |
+| Bản xem thử trên điện thoại | https://nguyenminhtri3425.github.io/chia-se-ca-benh/ (GitHub Pages, từ `main`) |
+| Thư mục Drive | https://drive.google.com/drive/folders/1qV92HwKXdmzVmxhfZVFYWxas0KdqF0Li |
+| Trong thư mục Drive có **đúng 3 file** | Sheet "Ca bệnh an toàn – Dữ liệu", `Code.gs`, `Index.html` |
+| Bản dùng thật | Link `/exec` của Apps Script gắn với Sheet trên (không ghi link ở đây vì repo công khai). |
+
+**Quy tắc khi cập nhật**
+- Sửa xong thì đẩy lên GitHub (`main`) trước.
+- Sau đó tải `index.html` lên Drive thành `Index.html`, rồi **xóa ngay bản cũ**, để thư mục luôn chỉ có 1 `Index.html` và 1 `Code.gs`.
+- Nếu đổi `Code.gs`: tải lên Drive như trên, bạn dán lại vào Apps Script rồi tạo **Phiên bản mới** khi triển khai.
+- Mỗi lần cập nhật đều ghi vào nhật ký này và tăng số phiên bản ở chân trang và trang Giới thiệu.
+- Chỉ thử nghiệm bằng **dữ liệu giả**. Sheet nằm trên Gmail cá nhân, không chia sẻ.
+- Không đưa mã bí mật (MA_BI_MAT), link `/exec` hay thông tin bệnh nhân lên GitHub.
+
+**Việc còn dở**
+- Link `/exec` trên Google Sheet: bấm "Tạo ca mới" và "Giới thiệu" không phản hồi (Chrome và Edge). Bản xem thử thì chạy bình thường.
+- Đang chờ bạn gửi:
+  - danh sách file trong Apps Script;
+  - nhật ký chạy `caiDat`;
+  - có thấy menu "Ca bệnh an toàn" trong Sheet không;
+  - chân trang ghi phiên bản nào, có khung lỗi đỏ không.
+- Khi chạy được: kiểm tra Sheet có dữ liệu, có tab VanPhong, có thư mục ChuKy và AnhAnDanh.
+
 ---
+
+## 0.3.1 · 09/12/2026 (bổ sung tài liệu)
+
+- Thêm `README.md` giới thiệu dự án trên GitHub.
+- Bật GitHub Pages: bản xem thử mở được trên điện thoại qua link ở trên. Nút "Tự dò chữ trên ảnh" không chạy trên bản này, vì thư viện dò chữ không lưu trên GitHub.
+- Thêm phần "Ghi nhớ dự án" vào nhật ký này.
 
 ## 0.3.1 · 09/12/2026
 
