@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#85CED1">
 <title>Ca bệnh an toàn</title>
 <script>/* Hiện lỗi JavaScript lên màn hình để dễ báo lỗi (nhất là bản chạy trên Google Apps Script) */
-window.__errs=0;function __showErr(m){if(window.__errs++>4)return;var d=document.getElementById('jsErr');if(!d){d=document.createElement('div');d.id='jsErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;font:13px/1.45 system-ui,sans-serif;padding:10px 12px;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?'\n':'Có lỗi, chụp màn hình này gửi người hỗ trợ:\n')+m}
-window.addEventListener('error',function(e){__showErr((e.message||'Lỗi')+(e.lineno?' · dòng '+e.lineno+':'+(e.colno||''):''))});
+window.__errs=0;function __showErr(m){if(/ResizeObserver loop|^Script error\.?$/.test(String(m)))return;if(window.__errs++>4)return;var d=document.getElementById('jsErr');if(!d){d=document.createElement('div');d.id='jsErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;font:13px/1.45 system-ui,sans-serif;padding:10px 12px;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?'\n':'Có lỗi, chụp màn hình này gửi người hỗ trợ:\n')+m}
+window.addEventListener('error',function(e){if(/ResizeObserver loop/.test(e.message||'')){e.stopImmediatePropagation();return}__showErr((e.message||'Lỗi')+(e.lineno?' · dòng '+e.lineno+':'+(e.colno||''):''))});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;__showErr('Promise: '+(r&&(r.stack||r.message)||r))});</script>
 <meta name="claude:search" content="Ứng dụng di động tiếng Việt giúp bác sĩ đưa hình ảnh ca bệnh lên truyền thông theo 6 bước có khóa: tạo ca với mã ẩn danh, lấy đồng ý của người bệnh bằng checklist và chữ ký tay trên màn hình, che thông tin trên ảnh ngay trên máy (có tự dò chữ, mũi tên, khoanh, cắt ảnh), nhập tóm tắt, nhờ Claude viết nháp bài và thẻ tóm tắt kiểu poster, rồi bác sĩ duyệt. Có trang giấy phép mã nguồn mở, căn cứ pháp lý và miễn trừ trách nhiệm. Giao diện trắng sạch và xanh aqua (Pantone Aqua Splash) kiểu phòng khám, có thanh tiến trình. Giống công cụ quản lý đồng ý (consent) và ẩn danh ảnh y khoa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -596,7 +596,7 @@ $('#durM').addEventListener('focus',()=>{$('[name=dur][value=months]').checked=t
 const sig=$('#sig');let sx=null,strokes=0,drawing=false,last=null,sigW=0;
 function sizeSig(keep){const r=sig.getBoundingClientRect();if(!r.width)return;const prev=keep&&strokes?sig.toDataURL():null;const dpr=Math.max(1,devicePixelRatio||1);sig.width=Math.round(r.width*dpr);sig.height=Math.round(r.height*dpr);sx=sig.getContext('2d');sx.setTransform(dpr,0,0,dpr,0,0);sx.lineWidth=2.6;sx.lineCap='round';sx.lineJoin='round';sx.strokeStyle='#0B2E30';sx.fillStyle='#0B2E30';sigW=r.width;
  if(prev){loadImg(prev).then(i=>sx.drawImage(i,0,0,r.width,r.height))}else{strokes=0;$('#sigHint').hidden=false}}
-const sigRO=new ResizeObserver(()=>{const w=sig.getBoundingClientRect().width;if(w&&Math.abs(w-sigW)>1)sizeSig(true)});sigRO.observe(sig);
+const sigRO=new ResizeObserver(()=>requestAnimationFrame(()=>{const w=sig.getBoundingClientRect().width;if(w&&Math.abs(w-sigW)>1)sizeSig(true)}));sigRO.observe(sig);
 const spt=e=>{const r=sig.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
 sig.addEventListener('pointerdown',e=>{if(!sx)sizeSig();e.preventDefault();drawing=true;try{sig.setPointerCapture(e.pointerId)}catch(_){}last=spt(e);sx.beginPath();sx.arc(last.x,last.y,1.3,0,Math.PI*2);sx.fill();strokes++;$('#sigHint').hidden=true});
 sig.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e])){const p=spt(ev);sx.beginPath();sx.moveTo(last.x,last.y);sx.lineTo(p.x,p.y);sx.stroke();last=p}});
@@ -690,7 +690,7 @@ function openEditor(base,type,imgId,label){ed={base,type,imgId,ops:[],crop:null,
 function setTool(t){ed.tool=t;$$('#ed [data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));$('#edHint').textContent=HINT[t]}
 $('#ed').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b&&ed)setTool(b.dataset.tool)});
 function fitEd(){if(!ed)return;const r=$('#edWrap').getBoundingClientRect();const s=Math.min(r.width/edc.width,r.height/edc.height);edc.style.width=Math.floor(edc.width*s)+'px';edc.style.height=Math.floor(edc.height*s)+'px'}
-const edRO=new ResizeObserver(()=>fitEd());edRO.observe($('#edWrap'));
+const edRO=new ResizeObserver(()=>requestAnimationFrame(fitEd));edRO.observe($('#edWrap'));
 const nrm=d=>({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)});
 const snap=()=>{ed.hist.push(JSON.stringify({ops:ed.ops,crop:ed.crop}));if(ed.hist.length>60)ed.hist.shift()};
 function drawOps(x,W,final){const lw=Math.max(3,W/230);
