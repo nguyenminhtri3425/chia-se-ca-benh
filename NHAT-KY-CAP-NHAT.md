@@ -17,6 +17,9 @@ Chỉ đổi Index.html.
 **Sửa lỗi**
 - Khung báo lỗi màu đỏ không còn hiện cảnh báo vô hại "ResizeObserver loop completed with undelivered notifications".
 - Trình chỉnh ảnh và ô ký tên không còn gây vòng lặp đổi kích thước trên điện thoại.
+- Trang Giới thiệu, mục miễn trừ trách nhiệm và chân trang cùng ghi phiên bản 0.3.1 (trước đó trang Giới thiệu còn ghi 0.2).
+
+**Đã kiểm tra trên điện thoại** (giả lập iPhone 13 và Pixel 7): trang chủ, hộp điều khoản, trang Giới thiệu mở được, không tràn ngang, không có lỗi JavaScript.
 
 ## 0.3 · 08/12/2026
 

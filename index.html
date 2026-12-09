@@ -183,7 +183,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="caseList"></div>
   <div id="remoteList"></div>
   <p><button class="btn" type="button" id="homeAbout">Giới thiệu ứng dụng</button></p>
-  <h2>Ghi chú phiên bản 0.2</h2>
+  <h2>Ghi chú phiên bản</h2>
   <ul class="notes">
     <li>Bản này nhận ảnh JPG/PNG (ảnh chụp hoặc ảnh xuất từ PACS). Ảnh DICOM (.dcm) sẽ được hỗ trợ ở phiên bản sau, kèm xóa tag định danh theo chuẩn DICOM PS3.15.</li>
     <li>Bước 3 có nút “Tự dò chữ trên ảnh” (tesseract.js, chạy trên máy, ảnh không rời thiết bị): tự che dòng chữ giống tên, ngày, mã số và gợi ý các dòng khác. Có thêm mũi tên, khoanh, nhãn chữ và cắt ảnh. Che mặt tự động dự kiến ở bản sau.</li>
@@ -195,7 +195,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
 
 <section id="v-about" hidden>
   <h1>Giới thiệu</h1>
-  <p class="lead">Ca bệnh an toàn · phiên bản 0.2 · 12/2026</p>
+  <p class="lead">Ca bệnh an toàn · phiên bản 0.3.1 · 12/2026</p>
   <p>Ứng dụng giúp bác sĩ chia sẻ ca bệnh lên mạng xã hội cho mục đích <b>giáo dục sức khỏe</b>. Mỗi bài viết có đồng ý của người bệnh, ảnh đã ẩn danh và nội dung bác sĩ đã duyệt.</p>
   <h2>Dành cho ai</h2>
   <ul class="notes">
@@ -251,7 +251,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <li><b>Mẫu đồng ý chỉ để tham khảo.</b> Checklist được dựng theo các quy định nêu ở mục 2, không phải tư vấn pháp lý. Pháp chế của cơ sở khám chữa bệnh cần rà soát, hoặc thay bằng mẫu của bệnh viện, trước khi dùng thật.</li>
     <li><b>Nội dung giáo dục sức khỏe, không phải quảng cáo.</b> Ứng dụng chặn các cụm từ mang giọng quảng cáo, nhưng không bảo đảm phát hiện hết. Nếu đơn vị dùng nội dung cho mục đích quảng cáo dịch vụ khám chữa bệnh, phải làm đủ thủ tục quảng cáo theo pháp luật.</li>
     <li><b>Dữ liệu do đơn vị sử dụng quản lý.</b> Dữ liệu nằm trên trình duyệt của máy đang dùng, hoặc trên Google Sheet và Drive của tài khoản đơn vị kết nối. Ứng dụng không gửi dữ liệu về máy chủ của bên phát triển. Ảnh chỉ gửi tới Claude (Anthropic) khi người bệnh đã đồng ý cho AI xử lý ảnh đã ẩn danh. Đơn vị chịu trách nhiệm phân quyền, bảo mật tài khoản và lưu trữ theo quy định.</li>
-    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.2), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
+    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.3.1), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
   </ul>
 
   <h2>2. Căn cứ pháp lý tại Việt Nam</h2>
@@ -420,7 +420,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="rvDone" hidden></div>
 </section>
 </main>
-<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3 · 08/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
+<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3.1 · 09/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
 
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-label="Che và chú thích ảnh">
   <div class="edbar"><b id="edHint">Kéo ngón tay để vẽ ô đen</b><span id="edInfo"></span></div>
