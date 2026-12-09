@@ -195,7 +195,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
 
 <section id="v-about" hidden>
   <h1>Giới thiệu</h1>
-  <p class="lead">Ca bệnh an toàn · phiên bản 0.3.1 · 12/2026</p>
+  <p class="lead">Ca bệnh an toàn · phiên bản 0.3.2 · 12/2026</p>
   <p>Ứng dụng giúp bác sĩ chia sẻ ca bệnh lên mạng xã hội cho mục đích <b>giáo dục sức khỏe</b>. Mỗi bài viết có đồng ý của người bệnh, ảnh đã ẩn danh và nội dung bác sĩ đã duyệt.</p>
   <h2>Dành cho ai</h2>
   <ul class="notes">
@@ -251,7 +251,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <li><b>Mẫu đồng ý chỉ để tham khảo.</b> Checklist được dựng theo các quy định nêu ở mục 2, không phải tư vấn pháp lý. Pháp chế của cơ sở khám chữa bệnh cần rà soát, hoặc thay bằng mẫu của bệnh viện, trước khi dùng thật.</li>
     <li><b>Nội dung giáo dục sức khỏe, không phải quảng cáo.</b> Ứng dụng chặn các cụm từ mang giọng quảng cáo, nhưng không bảo đảm phát hiện hết. Nếu đơn vị dùng nội dung cho mục đích quảng cáo dịch vụ khám chữa bệnh, phải làm đủ thủ tục quảng cáo theo pháp luật.</li>
     <li><b>Dữ liệu do đơn vị sử dụng quản lý.</b> Dữ liệu nằm trên trình duyệt của máy đang dùng, hoặc trên Google Sheet và Drive của tài khoản đơn vị kết nối. Ứng dụng không gửi dữ liệu về máy chủ của bên phát triển. Ảnh chỉ gửi tới Claude (Anthropic) khi người bệnh đã đồng ý cho AI xử lý ảnh đã ẩn danh. Đơn vị chịu trách nhiệm phân quyền, bảo mật tài khoản và lưu trữ theo quy định.</li>
-    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.3.1), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
+    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.3.2), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
   </ul>
 
   <h2>2. Căn cứ pháp lý tại Việt Nam</h2>
@@ -420,7 +420,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="rvDone" hidden></div>
 </section>
 </main>
-<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3.1 · 09/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
+<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3.2 · 09/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
 
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-label="Che và chú thích ảnh">
   <div class="edbar"><b id="edHint">Kéo ngón tay để vẽ ô đen</b><span id="edInfo"></span></div>
@@ -824,7 +824,7 @@ async function shrinkUrl(u,max){const im=await loadImg(u);const k=Math.min(1,max
 async function shrink(u,max){const im=await loadImg(u);const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
 let aiBusy=false;
 $('#aiGo').onclick=async()=>{if(aiBusy)return;aiBusy=true;const st=$('#aiStat'),b=$('#aiGo');b.disabled=true;st.innerHTML='<span class="spin"></span> Đang kết nối Claude…';
- let viaSheet=false;try{const sm=await getSm();viaSheet=!sm&&cloud.ok&&!!(cloud.info&&cloud.info.coClaude);if(!sm&&!viaSheet){st.textContent=cloud.ok?'Chưa đặt khóa Claude API trong Sheet (menu Ca bệnh an toàn › Đặt khóa Claude API). Bấm “Tự soạn từ tóm tắt” để có bản nháp.':'Claude chưa sẵn sàng trong khung xem này. Bấm “Tự soạn từ tóm tắt” để có bản nháp.';return}
+ let viaSheet=false;try{const sm=await getSm();viaSheet=!sm&&cloud.ok&&!!(cloud.info&&cloud.info.coClaude);if(!sm&&!viaSheet){st.innerHTML=cloud.ok?'<b>Claude chưa được bật cho bản Google Sheet.</b> Người quản trị mở Sheet › menu <b>Ca bệnh an toàn › Đặt khóa Claude API</b>, dán khóa API, rồi tải lại trang. Trong lúc chờ, bấm “Tự soạn từ tóm tắt” để có bản nháp.':GS?'<b>Không kết nối được Sheet</b> nên chưa gọi được Claude. Tải lại trang rồi thử lại, hoặc bấm “Tự soạn từ tóm tắt”.':'<b>Bản xem thử này không có Claude đi kèm</b> (ví dụ bản trên GitHub Pages). Claude chỉ viết bài khi mở bằng bản demo trên claude.ai, hoặc bản Google Sheet đã đặt khóa Claude API. Ở đây, bấm “Tự soạn từ tóm tắt” để có bản nháp từ tóm tắt.';return}
   const imgs=aiImages(cur);let blobs=[],urls=[];if(imgs.length){if(sm){let lim=null;try{lim=await sm.limits()}catch(e){}if(lim&&lim.images)blobs=(await Promise.all(imgs.map(i=>shrink(i.data,1280)))).filter(Boolean)}else urls=await Promise.all(imgs.map(i=>shrinkUrl(i.data,1280)))}
   const nImg=sm?blobs.length:urls.length;
   const vp=vpOn()?vpList().slice(0,3):[];

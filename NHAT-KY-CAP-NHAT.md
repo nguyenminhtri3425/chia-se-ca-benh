@@ -38,8 +38,24 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
   - có thấy menu "Ca bệnh an toàn" trong Sheet không;
   - chân trang ghi phiên bản nào, có khung lỗi đỏ không.
 - Khi chạy được: kiểm tra Sheet có dữ liệu, có tab VanPhong, có thư mục ChuKy và AnhAnDanh.
+- Muốn Claude viết bài trên bản Google Sheet: cần đặt khóa Claude API (xem bảng ở mục 0.3.2).
 
 ---
+
+## 0.3.2 · 09/12/2026
+
+Chỉ đổi Index.html.
+
+**Claude ở bước 5 chạy ở đâu**
+
+| Bản | Claude có viết không |
+|---|---|
+| Demo trên claude.ai | Có, dùng Claude của tài khoản claude.ai. |
+| Google Sheet (`/exec`) | Có, **sau khi** đặt khóa Claude API: menu Ca bệnh an toàn › Đặt khóa Claude API. Tốn phí API theo lượt dùng. |
+| GitHub Pages | Không. Chỉ có “Tự soạn từ tóm tắt”. |
+
+**Sửa**
+- Bấm “Nhờ Claude xử lý” ở bản không có Claude giờ báo rõ lý do và cách bật, thay cho câu chung chung “Claude chưa sẵn sàng”.
 
 ## 0.3.1 · 09/12/2026 (bổ sung tài liệu)
 
