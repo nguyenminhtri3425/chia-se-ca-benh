@@ -5,7 +5,7 @@
 - **Xem thử trên điện thoại hoặc máy tính:** https://nguyenminhtri3425.github.io/chia-se-ca-benh/
   - Bản xem thử chỉ lưu dữ liệu trong trình duyệt của máy đang dùng, không gửi lên đâu cả.
 - **Bản dùng thật:** chạy trên Google Sheet bằng Apps Script. Xem [Hướng dẫn cài đặt](HUONG-DAN-CAI-DAT.md).
-- **Phiên bản hiện tại:** 0.3.3 · 11/12/2026. Xem [Nhật ký cập nhật](NHAT-KY-CAP-NHAT.md).
+- **Phiên bản hiện tại:** 0.4 · 11/12/2026. Xem [Nhật ký cập nhật](NHAT-KY-CAP-NHAT.md).
 
 ![Thẻ tóm tắt mẫu](the-mau.png)
 

@@ -195,7 +195,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
 
 <section id="v-about" hidden>
   <h1>Giới thiệu</h1>
-  <p class="lead">Ca bệnh an toàn · phiên bản 0.3.3 · 12/2026</p>
+  <p class="lead">Ca bệnh an toàn · phiên bản 0.4 · 12/2026</p>
   <p>Ứng dụng giúp bác sĩ chia sẻ ca bệnh lên mạng xã hội cho mục đích <b>giáo dục sức khỏe</b>. Mỗi bài viết có đồng ý của người bệnh, ảnh đã ẩn danh và nội dung bác sĩ đã duyệt.</p>
   <h2>Dành cho ai</h2>
   <ul class="notes">
@@ -208,7 +208,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <li><b>Đồng ý:</b> người bệnh tự tick từng mục và ký tay trên máy.</li>
     <li><b>Ảnh và ẩn danh:</b> che thông tin ngay trên máy; có công cụ tự dò chữ, mũi tên, khoanh vùng, cắt ảnh; ảnh ghép 2 khung được tách thành ảnh Trước và Sau.</li>
     <li><b>Tóm tắt:</b> bác sĩ nhập chẩn đoán, điều trị, kết quả, lời nhắn.</li>
-    <li><b>MR T viết nháp:</b> 3 giọng văn, thẻ tóm tắt, y văn gợi ý; nhận định và lời dặn có ô tick để bác sĩ chọn; có thể viết theo văn phong các bài cũ của bác sĩ. MR T là trợ lý AI của ứng dụng, chạy trên mô hình Claude của Anthropic.</li>
+    <li><b>MR T viết nháp:</b> bài báo hoàn chỉnh (2 phương án tiêu đề, sapo, tiêu đề phụ), thẻ tóm tắt, y văn gợi ý; nhận định và lời dặn có ô tick để bác sĩ chọn, ý được tick thành lời trích “BS… cho biết: …”; bài duyệt xong tự lưu làm văn phong của bác sĩ; có thể viết theo văn phong các bài cũ của bác sĩ. MR T là trợ lý AI của ứng dụng, chạy trên mô hình Claude của Anthropic.</li>
     <li><b>Bác sĩ duyệt:</b> kiểm tra từ ngữ quảng cáo và thông tin định danh, xác nhận rồi mới xuất bài và thẻ.</li>
   </ol>
   <h2>Nguyên tắc</h2>
@@ -251,7 +251,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <li><b>Mẫu đồng ý chỉ để tham khảo.</b> Checklist được dựng theo các quy định nêu ở mục 2, không phải tư vấn pháp lý. Pháp chế của cơ sở khám chữa bệnh cần rà soát, hoặc thay bằng mẫu của bệnh viện, trước khi dùng thật.</li>
     <li><b>Nội dung giáo dục sức khỏe, không phải quảng cáo.</b> Ứng dụng chặn các cụm từ mang giọng quảng cáo, nhưng không bảo đảm phát hiện hết. Nếu đơn vị dùng nội dung cho mục đích quảng cáo dịch vụ khám chữa bệnh, phải làm đủ thủ tục quảng cáo theo pháp luật.</li>
     <li><b>Dữ liệu do đơn vị sử dụng quản lý.</b> Dữ liệu nằm trên trình duyệt của máy đang dùng, hoặc trên Google Sheet và Drive của tài khoản đơn vị kết nối. Ứng dụng không gửi dữ liệu về máy chủ của bên phát triển. Ảnh chỉ gửi tới MR T (mô hình Claude của Anthropic) khi người bệnh đã đồng ý cho AI xử lý ảnh đã ẩn danh. Đơn vị chịu trách nhiệm phân quyền, bảo mật tài khoản và lưu trữ theo quy định.</li>
-    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.3.3), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
+    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.4), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
   </ul>
 
   <h2>2. Căn cứ pháp lý tại Việt Nam</h2>
@@ -374,9 +374,9 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <h1>Bước 5 · MR T viết nháp</h1>
   <div id="aiSend" class="okbox"></div>
   <details id="vpBox" class="vp"><summary><b>Văn phong của bác sĩ</b> · <span id="vpCount"></span></summary>
-    <p class="note">Dán hoặc tải lên (.txt) các bài bác sĩ đã đăng. MR T học giọng văn, cách xưng hô, mở bài, kết bài; không chép nội dung. Xóa tên, ngày, mã bệnh nhân trong bài cũ trước khi lưu. Bài lưu theo tên bác sĩ ở bước 1: trên máy này, và trong tab VanPhong của Google Sheet khi đã kết nối (dùng chung mọi máy).</p>
+    <p class="note">Dán hoặc tải lên (.txt) các bài bác sĩ đã đăng. MR T học giọng văn, cách xưng hô, mở bài, kết bài; không chép nội dung. Xóa tên, ngày, mã bệnh nhân trong bài cũ trước khi lưu. Bài lưu theo tên bác sĩ ở bước 1: trên máy này, và trong tab VanPhong của Google Sheet khi đã kết nối (dùng chung mọi máy). Mỗi bài duyệt xong ở bước 6 được tự lưu vào đây (bản Google Sheet lưu thêm tệp vào Drive, thư mục BaiDaDuyet theo từng bác sĩ). Giữ tối đa 30 bài; MR T dùng 3 bài mới nhất.</p>
     <textarea id="vpText" rows="5" placeholder="Dán một bài cũ vào đây (từ Facebook, Word…)"></textarea>
-    <div class="acts" style="margin:8px 0"><button class="btn" id="vpAdd" type="button">Lưu bài này</button><label class="btn" for="vpFile" style="cursor:pointer">Tải tệp .txt</label><input type="file" id="vpFile" accept=".txt,.md,text/plain" multiple hidden></div>
+    <div class="acts" style="margin:8px 0"><button class="btn" id="vpAdd" type="button">Lưu bài này</button><label class="btn" for="vpFile" style="cursor:pointer">Tải tệp .txt</label><button class="btn" id="vpAll" type="button">Xuất tất cả bài (.txt)</button><input type="file" id="vpFile" accept=".txt,.md,text/plain" multiple hidden></div>
     <ul class="pick" id="vpList"></ul>
     <label class="ck" id="vpUseL"><input type="checkbox" id="vpUse" checked><span>Viết thêm một bản theo văn phong này</span></label>
   </details>
@@ -420,7 +420,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="rvDone" hidden></div>
 </section>
 </main>
-<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3.3 · 11/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
+<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.4 · 11/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
 
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-label="Che và chú thích ảnh">
   <div class="edbar"><b id="edHint">Kéo ngón tay để vẽ ô đen</b><span id="edInfo"></span></div>
@@ -470,7 +470,7 @@ const SPECS=['Chấn thương chỉnh hình','Tim mạch','Tiêu hóa – Gan m�
 const STEPN=['Tạo ca','Đồng ý','Ảnh','Tóm tắt','MR T','Duyệt'];
 const CHANNELS=['Facebook','TikTok','YouTube','Website','Hội nghị khoa học','Tài liệu đào tạo'];
 const T={
- purpose:'Tôi đã được giải thích mục đích: chia sẻ kiến thức y khoa trên kênh truyền thông của bác sĩ/bệnh viện, không nhằm quảng cáo.',
+ purpose:'Tôi đã được giải thích mục đích: chia sẻ kiến thức y khoa trên kênh truyền thông của bác sĩ/bệnh viện, không nhằm quảng cáo. Bài viết được soạn với sự hỗ trợ của công cụ AI, chỉ dùng ảnh đã che thông tin (không kèm tên, không dùng để huấn luyện).',
  imaging:'Tôi đồng ý dùng ảnh chẩn đoán hình ảnh (X-quang, CT, MRI, siêu âm…) đã che toàn bộ thông tin cá nhân.',
  clinical:'Ảnh lâm sàng / ảnh thật (vết thương, tổn thương, cơ thể):',
  ba:'Tôi đồng ý dùng ảnh trước – sau điều trị.',
@@ -589,7 +589,7 @@ $('#ckList').innerHTML=ck('purpose',1)+ck('imaging')+
  ck('ba')+ck('info')+
  `<div class="ck" style="display:block;cursor:default"><span>${T.channels} <span class="req">(chọn ít nhất 1)</span></span><div class="opts">${CHANNELS.map(c=>`<label class="opt"><input type="checkbox" name="ch" value="${c}"> ${c}</label>`).join('')}</div></div>`+
  `<div class="ck" style="display:block;cursor:default"><span>${T.duration}</span><div class="opts"><label class="opt"><input type="radio" name="dur" value="months"> Trong <input type="number" id="durM" min="1" max="120" inputmode="numeric" style="width:76px;min-height:36px;padding:4px 8px" aria-label="Số tháng"> tháng</label><label class="opt"><input type="radio" name="dur" value="until"> Đến khi tôi rút lại</label></div></div>`+
- ck('withdraw',1)+ck('noimpact',1)+ck('ai');
+ ck('withdraw',1)+ck('noimpact',1);
 $('#durM').addEventListener('focus',()=>{$('[name=dur][value=months]').checked=true});
 
 /* signature pad: pointer events, no library */
@@ -611,7 +611,7 @@ function resetForms(){$$('#cForm input[type=checkbox],#cForm input[type=radio]')
  ['sAge','sSex','sDx','sTx','sOut','sMsg'].forEach(id=>$('#'+id).value='');$('#aiOut').innerHTML='';$('#aiStat').textContent='';$('#cardBox').hidden=true;$('#rvDone').hidden=true}
 
 function readConsent(){const v=k=>$('#ck_'+k).checked;const clin=($('[name=clin]:checked')||{}).value||'';const ch=$$('[name=ch]:checked').map(i=>i.value);const dt=($('[name=dur]:checked')||{}).value||'';const dm=+$('#durM').value;const signer=($('[name=signer]:checked')||{}).value||'';
- return {purpose:v('purpose'),imaging:v('imaging'),clinical:clin,ba:v('ba'),info:v('info'),channels:ch,duration:dt==='months'?{type:'months',months:dm}:dt?{type:'until'}:null,withdraw:v('withdraw'),noimpact:v('noimpact'),ai:v('ai'),patientName:$('#pName').value.trim(),birthYear:+$('#pYear').value||null,signer,repReason:$('#repReason').value,repName:$('#repName').value.trim(),repRelation:$('#repRel').value.trim()}}
+ return {purpose:v('purpose'),imaging:v('imaging'),clinical:clin,ba:v('ba'),info:v('info'),channels:ch,duration:dt==='months'?{type:'months',months:dm}:dt?{type:'until'}:null,withdraw:v('withdraw'),noimpact:v('noimpact'),ai:true,patientName:$('#pName').value.trim(),birthYear:+$('#pYear').value||null,signer,repReason:$('#repReason').value,repName:$('#repName').value.trim(),repRelation:$('#repRel').value.trim()}}
 $('#cSign').onclick=async()=>{const k=readConsent(),m=[];const a=age();
  if(!k.purpose)m.push('Mục đích chia sẻ kiến thức');if(!k.clinical)m.push('Chọn một lựa chọn cho ảnh lâm sàng');if(!k.imaging&&k.clinical!=='mask'&&k.clinical!=='nomask')m.push('Chưa cho phép loại ảnh nào: không thể làm bài có ảnh');
  if(!k.channels.length)m.push('Ít nhất một kênh được phép');if(!k.duration)m.push('Thời hạn đồng ý');else if(k.duration.type==='months'&&!(k.duration.months>=1&&k.duration.months<=120))m.push('Số tháng từ 1 đến 120');
@@ -650,7 +650,7 @@ async function exportConsent(){let k=mem.consents.get(cur.id);if(!k&&cur.cloud&&
  const box=(on,txt)=>{x.strokeStyle='#0B2E30';x.lineWidth=3;x.strokeRect(P,y+4,30,30);if(on){x.strokeStyle='#0E6E73';x.lineWidth=5;x.beginPath();x.moveTo(P+6,y+19);x.lineTo(P+13,y+28);x.lineTo(P+26,y+9);x.stroke()}x.font=`400 28px ${FF}`;x.fillStyle='#0B2E30';y=wrap(x,txt,P+50,y,cw-50,40)+14};
  box(k.purpose,T.purpose);box(k.imaging,T.imaging);box(k.clinical!=='no',`${T.clinical} ${CLIN[k.clinical]}`);box(k.ba,T.ba);box(k.info,T.info);
  box(k.channels.length>0,`${T.channels} ${k.channels.join(', ')}`);box(true,`${T.duration} ${k.duration.type==='months'?`${k.duration.months} tháng (đến ${fmtD(addMonths(k.signedAt,k.duration.months))})`:'đến khi tôi rút lại'}`);
- box(k.withdraw,T.withdraw);box(k.noimpact,T.noimpact);box(k.ai,T.ai);
+ box(k.withdraw,T.withdraw);box(k.noimpact,T.noimpact);
  y+=16;x.font=`600 26px ${FF}`;x.fillStyle='#4A6466';x.fillText('Chữ ký',P,y);y+=40;
  const si=await loadImg(k.signature);const sh=200,sw=Math.min(cw*.6,si.width*(sh/si.height));x.drawImage(si,P,y,sw,sh);y+=sh+4;x.fillStyle='#9DBFC1';x.fillRect(P,y,cw*.6,2);y+=14;
  x.font=`400 26px ${FF}`;x.fillStyle='#0B2E30';y=wrap(x,`Ký lúc ${fmt(k.signedAt)} trên thiết bị của bác sĩ phụ trách.${k.verify?' Mã kiểm chứng: '+k.verify:''}`,P,y,cw,36)+24;
@@ -798,22 +798,22 @@ $('#s4Go').onclick=()=>{const s=cur.summary;['sDx','sTx','sOut','sMsg','sAge','s
 /* ---------- step 5: Claude ---------- */
 function facts(c){const s=c.summary,sc=c.scope;return [`Chuyên khoa: ${c.specialty}`,sc.info&&(s.age||s.sex)?`Người bệnh: ${[s.sex,s.age?s.age+' tuổi':''].filter(Boolean).join(', ')}`:'Không nêu tuổi, giới (người bệnh không đồng ý hoặc không có).',`Chẩn đoán (bác sĩ xác định): ${s.dx}`,s.tx?`Can thiệp/điều trị: ${s.tx}`:'',s.out?`Kết quả: ${s.out}`:'',`Thông điệp bác sĩ muốn truyền tải: ${s.msg}`,`Kênh dự kiến: ${sc.channels.join(', ')}`].filter(Boolean).join('\n')}
 function aiImages(c){return c.scope.ai?c.images.slice(0,4):[]}
-const VPK='cb-vanphong';
+const VPK='cb-vanphong',VPMAX=30;
 function vpKey(){return String(cur&&cur.doctor||'').trim().toLowerCase()||'_'}
 function vpList(){return(LS.get(VPK,{})[vpKey()]||[]).filter(v=>v&&v.t).map(v=>v.id?v:Object.assign(v,{id:uid()}))}
 function vpSet(l){const a=LS.get(VPK,{});a[vpKey()]=l;LS.set(VPK,a)}
 function vpOn(){return vpList().length>0&&$('#vpUse').checked}
 function vpRender(){const l=vpList();$('#vpCount').textContent=l.length?`${l.length} bài cũ của ${cur.doctor||'bác sĩ'}`:'chưa có bài cũ';$('#vpUseL').hidden=!l.length;
- $('#vpList').innerHTML=l.map((v,i)=>`<li><div style="display:flex;gap:8px;align-items:flex-start"><span style="flex:1;font-size:14px">${esc(v.t.slice(0,160))}${v.t.length>160?'…':''}<span class="why">${v.t.length} ký tự · lưu ${fmt(v.at)}</span></span><button class="btn" type="button" data-vpdel="${i}">Xóa</button></div></li>`).join('')}
+ $('#vpList').innerHTML=l.map((v,i)=>`<li><div style="display:flex;gap:8px;align-items:flex-start"><span style="flex:1;font-size:14px">${esc(v.t.slice(0,160))}${v.t.length>160?'…':''}<span class="why">${String(v.id).startsWith('bai-')?'<b>Bài đã duyệt</b> · ':''}${v.t.length} ký tự · lưu ${fmt(v.at)}</span></span><button class="btn" type="button" data-vpdel="${i}">Xóa</button></div></li>`).join('')}
 async function vpAddText(t){t=String(t||'').replace(/\r/g,'').trim();if(t.length<80){toast('Bài quá ngắn (cần ít nhất 80 ký tự)');return false}t=t.slice(0,6000);
  const hit=scan(t,ID);if(hit.length&&!await ask('Bài cũ có thể còn thông tin định danh: <b>'+esc([...new Set(hit.map(h=>h.txt))].slice(0,5).join(', '))+'</b>. Nên xóa trước khi lưu. Vẫn lưu?','Vẫn lưu','warn'))return false;
- const l=vpList();if(l.some(v=>v.t===t)){toast('Bài này đã lưu rồi');return false}const it={id:uid(),t,at:Date.now()};l.unshift(it);vpSet(l.slice(0,12));log(cur,'Lưu một bài cũ của bác sĩ để học văn phong');save();r5();
+ const l=vpList();if(l.some(v=>v.t===t)){toast('Bài này đã lưu rồi');return false}const it={id:uid(),t,at:Date.now()};l.unshift(it);vpSet(l.slice(0,VPMAX));log(cur,'Lưu một bài cũ của bác sĩ để học văn phong');save();r5();
  if(GS&&cloud.ok)gcall('vpAdd',Object.assign({who:cur.doctor},it)).catch(e=>toast('Chưa lưu được bài cũ lên Sheet: '+(e.message||e)));return true}
 const vpSynced={};
 async function vpSync(force){if(!GS||!cloud.ok||!cur||!cur.doctor)return;const k=vpKey();if(vpSynced[k]&&!force)return;vpSynced[k]=1;
  try{const remote=await gcall('vpList',{who:cur.doctor})||[],loc=vpList(),seen=new Set(remote.map(v=>v.id)),texts=new Set(remote.map(v=>v.t));
   for(const v of loc)if(!seen.has(v.id)&&!texts.has(v.t)){try{await gcall('vpAdd',Object.assign({who:cur.doctor},v))}catch(e){}}
-  const all=[...remote,...loc.filter(v=>!seen.has(v.id)&&!texts.has(v.t))].sort((a,b)=>b.at-a.at).slice(0,12);if(cur&&vpKey()===k){vpSet(all);if(view===5)r5()}}catch(e){vpSynced[k]=0}}
+  const all=[...remote,...loc.filter(v=>!seen.has(v.id)&&!texts.has(v.t))].sort((a,b)=>b.at-a.at).slice(0,VPMAX);if(cur&&vpKey()===k){vpSet(all);if(view===5)r5()}}catch(e){vpSynced[k]=0}}
 $('#vpAdd').onclick=async()=>{if(await vpAddText($('#vpText').value)){$('#vpText').value='';toast('Đã lưu bài cũ')}};
 $('#vpFile').onchange=async e=>{let k=0;for(const f of [...e.target.files]){if(f.size>300000){toast(f.name+' quá lớn');continue}if(await vpAddText(await f.text()))k++}e.target.value='';if(k)toast(`Đã lưu ${k} bài cũ`)};
 $('#vpList').addEventListener('click',e=>{const b=e.target.closest('[data-vpdel]');if(!b)return;const l=vpList(),[d]=l.splice(+b.dataset.vpdel,1);vpSet(l);r5();if(d&&GS&&cloud.ok)gcall('vpDel',{id:d.id,who:cur.doctor}).catch(()=>toast('Chưa xóa được trên Sheet'))});
@@ -831,23 +831,31 @@ $('#aiGo').onclick=async()=>{if(aiBusy)return;aiBusy=true;const st=$('#aiStat'),
   const prompt=`Bạn hỗ trợ một bác sĩ Việt Nam viết bài truyền thông GIÁO DỤC SỨC KHỎE từ một ca bệnh đã được người bệnh đồng ý và đã ẩn danh.
 Quy tắc bắt buộc:
 - Chẩn đoán, điều trị, kết quả do bác sĩ cung cấp bên dưới là căn cứ chính; bài viết chỉ dùng đúng các dữ kiện đó, không thêm chi tiết lâm sàng.
-- "nhan_dinh": 2–4 nhận định GỢI Ý cho bác sĩ tham khảo (bác sĩ sẽ tick chọn hoặc bỏ). Mỗi ý dựa trên một dấu hiệu nhìn thấy trên ảnh hoặc dữ kiện ca, dùng ngôn ngữ thận trọng ("gợi ý", "có thể", "phù hợp với"), không khẳng định chắc chắn, không kê thuốc hay liều. So với chẩn đoán của bác sĩ, ghi "doi_chieu" là "khớp", "chưa chắc" hoặc "khác".
-- "loi_dan": 3–6 lời dặn ngắn (mỗi ý tối đa 20 từ) cho người đọc bài: chăm sóc, phòng ngừa, dấu hiệu cần đi khám. Không kê thuốc, không liều dùng.
+- "nhan_dinh": 2–4 nhận định GỢI Ý cho bác sĩ tham khảo (bác sĩ sẽ tick chọn hoặc bỏ). Mỗi "y" là MỘT CÂU HOÀN CHỈNH viết như lời bác sĩ phụ trách nói với phóng viên, vì ý được tick sẽ đặt trong ngoặc kép sau "${shortDoc(cur.doctor)} cho biết:". Mỗi ý dựa trên một dấu hiệu nhìn thấy trên ảnh hoặc dữ kiện ca, dùng ngôn ngữ thận trọng ("gợi ý", "có thể", "phù hợp với"), không khẳng định chắc chắn, không kê thuốc hay liều. So với chẩn đoán của bác sĩ, ghi "doi_chieu" là "khớp", "chưa chắc" hoặc "khác".
+- "loi_dan": 3–6 lời dặn cho người đọc bài: chăm sóc, phòng ngừa, dấu hiệu cần đi khám. Mỗi ý là MỘT CÂU HOÀN CHỈNH (tối đa 25 từ) như lời bác sĩ khuyến cáo, vì ý được tick sẽ đặt trong ngoặc kép sau "${shortDoc(cur.doctor)} khuyến cáo:". Không kê thuốc, không liều dùng.
 - ${nImg?`Có ${nImg} ảnh đính kèm${cur.scope.ba?' (nhãn theo thứ tự: '+imgs.map(i=>i.label).join(', ')+')':''}. Chỉ mô tả dấu hiệu nhìn thấy để bác sĩ đối chiếu, dùng ngôn ngữ thận trọng. Nếu thấy chữ, tên, ngày, mã số, logo bệnh viện hoặc khuôn mặt chưa che, ghi vào "canh_bao".`:'Không có ảnh; để "quan_sat" rỗng.'}
 - Không giọng quảng cáo: không giá, khuyến mãi, cam kết kết quả, so sánh "tốt nhất", lời cảm ơn của bệnh nhân, kêu gọi đặt lịch hay liên hệ.
 - Không bịa tên, tuổi, địa danh, tên bệnh viện.
 - Y văn: chỉ nêu hướng dẫn, tổng quan hoặc chủ đề nổi tiếng mà bạn chắc chắn tồn tại (tổ chức, năm nếu chắc). Không bịa DOI, PMID hay tên bài báo.
-- Văn phong tiếng Việt chuẩn, dễ hiểu với người dân. Mỗi bài có lời khuyên thực tế và dấu hiệu cần đi khám.${vp.length?`
-- Thêm một bản ĐẦU TIÊN trong "bai_viet" với "giong":"Văn phong bác sĩ", viết theo văn phong các bài cũ trong <bai_cu>: giọng văn, cách xưng hô, cách mở bài và kết bài, độ dài câu, cách dùng biểu tượng cảm xúc và hashtag. KHÔNG chép câu chữ, số liệu hay chi tiết ca cũ; nội dung chỉ lấy từ dữ kiện ca này. Nếu bài cũ có giọng quảng cáo, vẫn giữ quy tắc không quảng cáo.`:''}
+- Văn phong tiếng Việt chuẩn, dễ hiểu với người dân.
+- "bai_viet": viết thành BÀI BÁO hoàn chỉnh kiểu báo chí sức khỏe, KHÔNG phải các đoạn rời hay bài mạng xã hội ngắn, không biểu tượng cảm xúc, không hashtag.
+  + "tieu_de" và "tieu_de_2": 2 phương án tiêu đề, một kiểu gây tò mò, một kiểu trước – sau.
+  + "sapo": 2–3 câu tóm ý chính của bài.
+  + "noi_dung": 600–900 chữ, gồm: mở bài kể ca (thời điểm chung chung như "mới đây"; gọi người bệnh theo giới và tuổi nếu có, không bịa chữ cái tên); điểm đặc biệt hoặc vì sao dễ bị bỏ sót; quá trình chẩn đoán; giới thiệu bác sĩ phụ trách đầy đủ là "${cur.doctor}" trước khi trích lời; một phần giáo dục có tiêu đề phụ (bệnh là gì, triệu chứng, dễ nhầm với gì, nguy cơ nếu để muộn); điều trị và kết quả; kết bài nêu dấu hiệu nên đi khám sớm.
+  + Tiêu đề phụ đặt trên dòng riêng, bắt đầu bằng "## ". Các đoạn cách nhau một dòng trống.
+  + KHÔNG tự viết lời trích của bác sĩ về nhận định và lời dặn. Thay vào đó đặt đúng hai dấu mốc, mỗi dấu mốc trên một dòng riêng: [NHAN_DINH] ngay sau phần chẩn đoán, [LOI_DAN] gần cuối, trước câu kết.
+  + Không nhắc tên bệnh viện, tên máy móc, địa chỉ, số điện thoại.${vp.length?`
+- Thêm một bản ĐẦU TIÊN trong "bai_viet" với "giong":"Văn phong bác sĩ", cùng cấu trúc bài báo và cùng hai dấu mốc ở trên, viết theo văn phong các bài cũ trong <bai_cu>: giọng văn, cách xưng hô, cách mở bài và kết bài, độ dài câu, cách dẫn chuyện. KHÔNG chép câu chữ, số liệu hay chi tiết ca cũ; nội dung chỉ lấy từ dữ kiện ca này. Nếu bài cũ có giọng quảng cáo, vẫn giữ quy tắc không quảng cáo.`:''}
 Trả về DUY NHẤT một JSON hợp lệ, không markdown:
-{"quan_sat":["..."],"canh_bao":["..."],"nhan_dinh":[{"y":"nhận định gợi ý","dau_hieu":"dấu hiệu làm căn cứ","doi_chieu":"khớp|chưa chắc|khác"}],"loi_dan":["..."],"y_van":[{"chu_de":"...","nguon":"...","vi_sao":"..."}],"tu_khoa_pubmed":"truy vấn tiếng Anh","bai_viet":[{"giong":"Chuyên môn","tieu_de":"...","noi_dung":"..."},{"giong":"Gần gũi","tieu_de":"...","noi_dung":"..."},{"giong":"Ngắn cho video","tieu_de":"...","noi_dung":"..."}],"the":{"tieu_de":"tiêu đề thẻ, tối đa 9 từ","noi_bat":"cụm ngắn tối đa 5 từ, VD nhóm tuổi hoặc điểm đáng chú ý; rỗng nếu không có","dong_phu":"một câu tối đa 18 từ nêu bối cảnh","tom_tat":["4–6 ý, mỗi ý tối đa 12 từ: tình trạng, chẩn đoán, điều trị, kết quả"],"trich_dan":"lời nhắn giáo dục của bác sĩ, tối đa 30 từ","chu_anh":["chú thích ảnh 1, tối đa 5 từ","chú thích ảnh 2"]}}
+{"quan_sat":["..."],"canh_bao":["..."],"nhan_dinh":[{"y":"nhận định gợi ý","dau_hieu":"dấu hiệu làm căn cứ","doi_chieu":"khớp|chưa chắc|khác"}],"loi_dan":["..."],"y_van":[{"chu_de":"...","nguon":"...","vi_sao":"..."}],"tu_khoa_pubmed":"truy vấn tiếng Anh","bai_viet":[{"giong":"Báo chí","tieu_de":"...","tieu_de_2":"...","sapo":"...","noi_dung":"..."}],"the":{"tieu_de":"tiêu đề thẻ, tối đa 9 từ","noi_bat":"cụm ngắn tối đa 5 từ, VD nhóm tuổi hoặc điểm đáng chú ý; rỗng nếu không có","dong_phu":"một câu tối đa 18 từ nêu bối cảnh","tom_tat":["4–6 ý, mỗi ý tối đa 12 từ: tình trạng, chẩn đoán, điều trị, kết quả"],"trich_dan":"lời nhắn giáo dục của bác sĩ, tối đa 30 từ","chu_anh":["chú thích ảnh 1, tối đa 5 từ","chú thích ảnh 2"]}}
 Thẻ: không tên hay chữ viết tắt tên người bệnh, không khẩu hiệu quảng cáo kiểu "hiệu quả tối đa".
 ${vp.length?'Bài cũ của chính bác sĩ này, CHỈ để học văn phong:\n'+vp.map((v,i)=>`<bai_cu so="${i+1}">\n${v.t.slice(0,1800)}\n</bai_cu>`).join('\n')+'\n':''}Dữ kiện ca:
+Bác sĩ phụ trách: ${cur.doctor}
 ${facts(cur)}`;
   let text='';if(sm){const r=await sm(prompt,{images:blobs.length?blobs:undefined,modelTier:'default',onText:({text})=>{st.innerHTML=`<span class="spin"></span> MR T đang viết… ${text.length} ký tự`}});text=r.text}
   else{st.innerHTML='<span class="spin"></span> MR T đang viết qua Google Sheet… có thể mất khoảng một phút';const r=await gcall('claude',{code:cur.code,prompt,images:urls,who:cur.doctor});text=r.text}
   const m=String(text||'').match(/\{[\s\S]*\}/);if(!m)throw {message:'parse'};const j=JSON.parse(m[0]);
-  cur.ai={quan_sat:[].concat(j.quan_sat||[]).map(String),canh_bao:[].concat(j.canh_bao||[]).map(String),nhan_dinh:normND(j.nhan_dinh),loi_dan:normLD(j.loi_dan),y_van:[].concat(j.y_van||[]).filter(v=>v&&typeof v==='object'),tu_khoa_pubmed:String(j.tu_khoa_pubmed||''),bai_viet:[].concat(j.bai_viet||[]).filter(v=>v&&v.noi_dung).map(v=>({giong:String(v.giong||'Bản nháp'),tieu_de:String(v.tieu_de||''),noi_dung:String(v.noi_dung)})),the:normThe(j.the),by:'claude',sentImages:nImg};
+  cur.ai={quan_sat:[].concat(j.quan_sat||[]).map(String),canh_bao:[].concat(j.canh_bao||[]).map(String),nhan_dinh:normND(j.nhan_dinh),loi_dan:normLD(j.loi_dan),y_van:[].concat(j.y_van||[]).filter(v=>v&&typeof v==='object'),tu_khoa_pubmed:String(j.tu_khoa_pubmed||''),bai_viet:[].concat(j.bai_viet||[]).filter(v=>v&&v.noi_dung).map(v=>({giong:String(v.giong||'Bản nháp'),tieu_de:String(v.tieu_de||''),tieu_de_2:String(v.tieu_de_2||''),sapo:String(v.sapo||''),noi_dung:String(v.noi_dung)})),the:normThe(j.the),by:'claude',sentImages:nImg};
   if(!cur.ai.bai_viet.length)throw {message:'empty'};
   cur.aiPick={nd:[],ld:[]};cur.postIdx=0;cur.post=compose(cur.ai.bai_viet[0]);cur.card=null;log(cur,`MR T viết nháp (${nImg} ảnh ẩn danh gửi kèm${vp.length?`, ${vp.length} bài cũ để học văn phong`:''})`,viaSheet);save();st.textContent='';showAI();renderRail();$('#s5Go').disabled=false}
  catch(e){st.textContent=e&&e.code==='not_granted'?'Chưa được cấp quyền dùng MR T. Bạn vẫn có thể tự soạn từ tóm tắt.':e&&e.code==='rate_limited'?'MR T đang quá tải. Thử lại sau ít phút.':viaSheet&&e&&e.message?e.message:'MR T chưa trả kết quả dùng được. Thử lại hoặc tự soạn từ tóm tắt.'}
@@ -859,7 +867,12 @@ $('#aiLocal').onclick=()=>{const s=cur.summary,sc=cur.scope;const who=sc.info&&(
 function normND(a){return[].concat(a||[]).map(v=>typeof v==='string'?{y:v}:v).filter(v=>v&&v.y).map(v=>{const d=String(v.doi_chieu||'').toLowerCase();return{y:String(v.y).trim(),dau_hieu:String(v.dau_hieu||'').trim(),doi_chieu:/khớp/.test(d)?'khớp':/khác/.test(d)?'khác':d?'chưa chắc':''}}).slice(0,6)}
 function normLD(a){return[].concat(a||[]).map(v=>String(v||'').trim()).filter(v=>v.length>2).slice(0,8)}
 function picked(c){const a=c.ai||{},k=c.aiPick||{};return{nd:(k.nd||[]).map(i=>(a.nhan_dinh||[])[i]).filter(Boolean),ld:(k.ld||[]).map(i=>(a.loi_dan||[])[i]).filter(Boolean)}}
-function compose(p){let t=(p.tieu_de?p.tieu_de+'\n\n':'')+p.noi_dung.trim();const k=picked(cur);if(k.nd.length)t+='\n\nNhận định của bác sĩ:\n'+k.nd.map(v=>'• '+v.y).join('\n');if(k.ld.length)t+='\n\nLời dặn của bác sĩ:\n'+k.ld.map(v=>'• '+v).join('\n');if(!/đồng ý của người bệnh/i.test(t))t+='\n\n'+FOOT;return t}
+function shortDoc(d){d=String(d||'').trim();const n=d.replace(/^(?:(?:PGS|GS|TS|ThS|BSCKII|BSCKI|BS|Bs|bs|Bác sĩ|bác sĩ|CKII|CKI|CK|Nội trú)(?=[\s.,]|$)|[\s.,])+/,'').trim();const w=n.split(/\s+/).filter(Boolean);return w.length?'BS.'+w[w.length-1]:'Bác sĩ'}
+function quoteJoin(a){return a.map(x=>{x=String(x).trim().replace(/^["“”']+|["“”']+$/g,'').trim();return/[.!?…]$/.test(x)?x:x+'.'}).join(' ')}
+function compose(p){const k=picked(cur),bs=shortDoc(cur.doctor);const nd=k.nd.length?`${bs} cho biết: “${quoteJoin(k.nd.map(v=>v.y))}”`:'',ld=k.ld.length?`${bs} khuyến cáo: “${quoteJoin(k.ld)}”`:'';
+ let b=String(p.noi_dung||'').trim();const h1=/\[NHAN_DINH\]/.test(b),h2=/\[LOI_DAN\]/.test(b);b=b.replace(/\[NHAN_DINH\]/g,nd).replace(/\[LOI_DAN\]/g,ld).replace(/^#{1,4}\s*/gm,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ if(!h1&&nd)b+='\n\n'+nd;if(!h2&&ld)b+='\n\n'+ld;let t=[p.tieu_de,p.sapo,b].map(x=>String(x||'').trim()).filter(Boolean).join('\n\n');if(!/đồng ý của người bệnh/i.test(t))t+='\n\n'+FOOT;return t}
+function renderAlt(){const e=$('#altT');if(!e||!cur.ai)return;const p=cur.ai.bai_viet[cur.postIdx||0]||{};e.hidden=!p.tieu_de_2;e.innerHTML=p.tieu_de_2?`Tiêu đề khác: <b>${esc(p.tieu_de_2)}</b> <button class="btn" type="button" data-swapt>Dùng tiêu đề này</button>`:''}
 function showAI(){const a=cur.ai;const o=$('#aiOut');cur.aiPick=cur.aiPick||{nd:[],ld:[]};const pk=cur.aiPick;const li=arr=>arr.map(v=>`<li>${esc(v)}</li>`).join('');
  o.innerHTML=(a.canh_bao.length?`<div class="warnbox"><b>MR T thấy có thể còn thông tin định danh trên ảnh:</b><ul class="obs">${li(a.canh_bao)}</ul>Quay lại bước 3 để che thêm.</div>`:'')+
  (a.quan_sat.length?`<h2>Dấu hiệu nhìn thấy trên ảnh</h2><p class="note">Để bác sĩ đối chiếu, không phải chẩn đoán.</p><ul class="obs">${li(a.quan_sat)}</ul>`:'')+
@@ -867,11 +880,11 @@ function showAI(){const a=cur.ai;const o=$('#aiOut');cur.aiPick=cur.aiPick||{nd:
  ((a.nhan_dinh||[]).length?`<h2>MR T nhận định · bác sĩ tick để xác nhận</h2><ul class="pick">${a.nhan_dinh.map((v,i)=>`<li><label><input type="checkbox" data-nd="${i}"${pk.nd.includes(i)?' checked':''}><span>${esc(v.y)}${v.doi_chieu?`<span class="tag${v.doi_chieu==='khớp'?'':' no'}">${v.doi_chieu==='khớp'?'khớp chẩn đoán':v.doi_chieu==='khác'?'khác chẩn đoán':'chưa chắc'}</span>`:''}${v.dau_hieu?`<span class="why">Căn cứ: ${esc(v.dau_hieu)}</span>`:''}</span></label></li>`).join('')}</ul>`:'')+
  ((a.loi_dan||[]).length?`<h2>Lời dặn gợi ý · bác sĩ tick để dặn</h2><ul class="pick">${a.loi_dan.map((v,i)=>`<li><label><input type="checkbox" data-ld="${i}"${pk.ld.includes(i)?' checked':''}><span>${esc(v)}</span></label></li>`).join('')}</ul><div style="margin:8px 0"><button class="btn" type="button" id="ldCard">Dùng lời dặn đã tick làm lời nhắn trên thẻ</button></div><p class="note" id="pkNote" aria-live="polite"></p>`:'')+
  (a.y_van.length||a.tu_khoa_pubmed?`<h2>Y văn gợi ý</h2><p class="note">Cần bác sĩ kiểm chứng trước khi trích dẫn.</p><ul class="obs">${a.y_van.map(v=>`<li><b>${esc(v.chu_de)}</b>${v.nguon?' · '+esc(v.nguon):''}${v.vi_sao?'<br><span class="note">'+esc(v.vi_sao)+'</span>':''}</li>`).join('')}</ul>${a.tu_khoa_pubmed?`<p><a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(a.tu_khoa_pubmed)}" target="_blank" rel="noopener">Tìm trên PubMed: ${esc(a.tu_khoa_pubmed)}</a></p>`:''}`:'')+
- `<h2>Chọn một bản nháp</h2><div class="tabs" role="group" aria-label="Giọng văn">${a.bai_viet.map((p,i)=>`<button type="button" data-pi="${i}" aria-pressed="${i===(cur.postIdx||0)}">${esc(p.giong)}</button>`).join('')}</div><div class="post" id="postPrev"></div>`;
- $('#postPrev').textContent=cur.post;
+ `<h2>Chọn một bản nháp</h2><div class="tabs" role="group" aria-label="Giọng văn">${a.bai_viet.map((p,i)=>`<button type="button" data-pi="${i}" aria-pressed="${i===(cur.postIdx||0)}">${esc(p.giong)}</button>`).join('')}</div><p class="note" id="altT" hidden></p><div class="post" id="postPrev"></div>`;
+ $('#postPrev').textContent=cur.post;renderAlt();
  if(!cur.card||!cur.card.items){const th=normThe(a.the),old=cur.card&&cur.card.l?{t:cur.card.t,items:cur.card.l.filter(Boolean)}:{};cur.card=Object.assign({t:th.tieu_de,h:th.noi_bat,s:th.dong_phu,items:th.tom_tat,q:th.trich_dan,c1:th.chu_anh[0]||'',c2:th.chu_anh[1]||'',r:LS.get('cb-chucdanh','')},old)}fillCard();$('#cardBox').hidden=false;drawCard()}
-$('#aiOut').addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-nd],[data-ld]'))return;const key=t.dataset.nd!=null?'nd':'ld',i=+(t.dataset.nd??t.dataset.ld);cur.aiPick=cur.aiPick||{nd:[],ld:[]};const L=cur.aiPick[key].filter(v=>v!==i);if(t.checked)L.push(i);cur.aiPick[key]=L.sort((a,b)=>a-b);cur.post=compose(cur.ai.bai_viet[cur.postIdx||0]);if(cur.review){cur.review=null;log(cur,'Đổi lựa chọn nhận định/lời dặn sau khi duyệt → cần duyệt lại')}save();$('#postPrev').textContent=cur.post;renderRail()});
-$('#aiOut').addEventListener('click',e=>{if(e.target.id==='ldCard'){const k=picked(cur);const n=$('#pkNote');if(!k.ld.length){n.textContent='Chưa tick lời dặn nào.';return}let q=k.ld.slice(0,2).join('. ').replace(/\.\./g,'.');if(q.split(/\s+/).length>30)q=k.ld[0];cur.card=Object.assign({},cardData(cur),{q});fillCard();if(cur.review){cur.review=null;renderRail()}log(cur,'Đưa lời dặn bác sĩ đã tick lên thẻ');save();drawCard();n.textContent='Đã đưa lên thẻ. Thẻ chỉ đủ chỗ 1–2 lời dặn; bài viết có đủ các ý đã tick.';return}const b=e.target.closest('[data-pi]');if(!b)return;cur.postIdx=+b.dataset.pi;cur.post=compose(cur.ai.bai_viet[cur.postIdx]);cur.review=null;save();$$('[data-pi]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#postPrev').textContent=cur.post;renderRail()});
+$('#aiOut').addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-nd],[data-ld]'))return;const key=t.dataset.nd!=null?'nd':'ld',i=+(t.dataset.nd??t.dataset.ld);cur.aiPick=cur.aiPick||{nd:[],ld:[]};const L=cur.aiPick[key].filter(v=>v!==i);if(t.checked)L.push(i);cur.aiPick[key]=L.sort((a,b)=>a-b);cur.post=compose(cur.ai.bai_viet[cur.postIdx||0]);if(cur.review){cur.review=null;log(cur,'Đổi lựa chọn nhận định/lời dặn sau khi duyệt → cần duyệt lại')}save();$('#postPrev').textContent=cur.post;renderAlt();renderRail()});
+$('#aiOut').addEventListener('click',e=>{if(e.target.id==='ldCard'){const k=picked(cur);const n=$('#pkNote');if(!k.ld.length){n.textContent='Chưa tick lời dặn nào.';return}let q=k.ld.slice(0,2).join('. ').replace(/\.\./g,'.');if(q.split(/\s+/).length>30)q=k.ld[0];cur.card=Object.assign({},cardData(cur),{q});fillCard();if(cur.review){cur.review=null;renderRail()}log(cur,'Đưa lời dặn bác sĩ đã tick lên thẻ');save();drawCard();n.textContent='Đã đưa lên thẻ. Thẻ chỉ đủ chỗ 1–2 lời dặn; bài viết có đủ các ý đã tick.';return}if(e.target.closest('[data-swapt]')){const p=cur.ai.bai_viet[cur.postIdx||0];[p.tieu_de,p.tieu_de_2]=[p.tieu_de_2,p.tieu_de];cur.post=compose(p);if(cur.review){cur.review=null;log(cur,'Đổi tiêu đề sau khi duyệt → cần duyệt lại')}save();$('#postPrev').textContent=cur.post;renderAlt();renderRail();return}const b=e.target.closest('[data-pi]');if(!b)return;cur.postIdx=+b.dataset.pi;cur.post=compose(cur.ai.bai_viet[cur.postIdx]);cur.review=null;save();$$('[data-pi]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#postPrev').textContent=cur.post;renderAlt();renderRail()});
 function normThe(t){t=t&&typeof t==='object'?t:{};const v=x=>String(x||'').trim();return{tieu_de:v(t.tieu_de),noi_bat:v(t.noi_bat),dong_phu:v(t.dong_phu),tom_tat:[].concat(t.tom_tat||t.dong||[]).map(v).filter(Boolean).slice(0,7),trich_dan:v(t.trich_dan),chu_anh:[].concat(t.chu_anh||[]).map(v).slice(0,2)}}
 function cardPair(c){const im=c.images||[];const A=im.find(i=>i.label==='Trước'),B=im.find(i=>i.label==='Sau');return A&&B?[A,B]:im.slice(0,2)}
 function cardData(c){const k=c.card||{};return{t:k.t||'',h:k.h||'',s:k.s||'',items:[].concat(k.items||k.l||[]).map(v=>String(v).trim()).filter(Boolean),q:k.q||'',c1:k.c1||'',c2:k.c2||'',r:k.r||''}}
@@ -947,7 +960,12 @@ function scan6(){const t=$('#rvText').value,all=t+'\n'+cardText(cur);const ad=sc
  $('#rvOk').disabled=!!cur.review||ad.length>0||expired(cur)||!['rv1','rv2','rv3'].every(i=>$('#'+i).checked)||!t.trim()}
 $('#rvText').addEventListener('input',()=>{if(cur.review){cur.review=null;log(cur,'Sửa bài sau khi duyệt → cần duyệt lại');save();renderRail();showDone();['rv1','rv2','rv3'].forEach(id=>$('#'+id).checked=false)}scan6()});
 ['rv1','rv2','rv3'].forEach(id=>$('#'+id).addEventListener('change',scan6));
-$('#rvOk').onclick=()=>{const t=$('#rvText').value.trim();cur.review={at:Date.now(),channel:$('#rvCh').value,text:t};cur.post=t;log(cur,`Bác sĩ duyệt bài cho kênh ${cur.review.channel}`);save();renderRail();scan6();showDone();toast('Đã duyệt. Có thể xuất bài và thẻ.')};
+$('#rvOk').onclick=()=>{const t=$('#rvText').value.trim();cur.review={at:Date.now(),channel:$('#rvCh').value,text:t};cur.post=t;log(cur,`Bác sĩ duyệt bài cho kênh ${cur.review.channel}`);baiLuu(cur);save();renderRail();scan6();showDone();toast('Đã duyệt và lưu bài vào văn phong của '+(cur.doctor||'bác sĩ')+'. Có thể xuất bài và thẻ.')};
+function baiLuu(c){const t=String(c.post||'').split(FOOT).join('').trim();if(t.length<80)return;const id='bai-'+c.id;const l=vpList().filter(v=>v.id!==id);l.unshift({id,t:t.slice(0,6000),at:Date.now()});vpSet(l.slice(0,VPMAX));log(c,'Lưu bài đã duyệt vào văn phong bác sĩ');
+ if(GS&&cloud.ok)gcall('saveBai',{who:c.doctor,code:c.code,id,t,channel:c.review&&c.review.channel||''}).then(r=>toast('Đã lưu bài vào Drive: '+(r&&r.path||'BaiDaDuyet')),e=>toast('Chưa lưu được bài lên Drive: '+(e.message||e)))}
+async function saveTxt(name,t){const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const dl=await getDl();if(dl){try{await dl.save({filename:name,data:blob});toast('Đã gửi lệnh lưu '+name);return}catch(e){if(e&&e.code&&/declin|cancel/i.test(e.code+''))return}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Đã tải '+name)}catch(e){copyText(t)}}
+$('#vpAll').onclick=()=>{const l=vpList();if(!l.length){toast('Chưa có bài nào');return}const who=cur.doctor||'bac-si';saveTxt('Van-phong-'+who.replace(/[^\p{L}\p{N}]+/gu,'-')+'.txt',`Văn phong ${who} · ${l.length} bài · xuất ${fmt(Date.now())}\n\n`+l.map((v,i)=>`===== Bài ${i+1}${String(v.id).startsWith('bai-')?' (đã duyệt trên app)':''} · ${fmt(v.at)} =====\n${v.t}`).join('\n\n'))};
 function showDone(){const b=$('#rvDone');if(!cur.review){b.hidden=true;return}b.hidden=false;
  b.innerHTML=`<div class="seal"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 22.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Đã duyệt lúc ${fmt(cur.review.at)}</b>Kênh: ${esc(cur.review.channel)}. Ứng dụng không tự đăng; bạn đăng thủ công rồi ghi nhận.</div></div>
  <div class="acts"><button class="btn grow" id="exCopy" type="button">Chép bài viết</button><select id="exFmt" aria-label="Khổ thẻ">${Object.entries(FMTS).map(([k,v])=>`<option value="${k}"${k===cardFmt?' selected':''}>${v[0]}</option>`).join('')}</select><button class="btn grow" id="exCard" type="button">Tải thẻ (JPG)</button><button class="btn grow" id="exCardP" type="button">Tải thẻ (PNG, nét hơn)</button><button class="btn grow" id="exImgs" type="button">Tải ảnh đã ẩn danh</button></div>

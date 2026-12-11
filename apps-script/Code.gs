@@ -172,6 +172,7 @@ function api(token, action, p) {
     case 'vpList': return vpList_(p);
     case 'vpAdd': return vpAdd_(p);
     case 'vpDel': return vpDel_(p);
+    case 'saveBai': return saveBai_(p);
   }
   throw new Error('Không rõ thao tác: ' + action);
 }
@@ -183,7 +184,7 @@ function vpList_(p) {
   const k = vpKey_(p.who);
   return table_(SH.VP).rows.filter(function (r) { return vpKey_(r.BacSi) === k && r.NoiDung; })
     .map(function (r) { return { id: String(r.Id), t: String(r.NoiDung), at: ms_(r.LuuLuc) }; })
-    .sort(function (a, b) { return b.at - a.at; }).slice(0, 12);
+    .sort(function (a, b) { return b.at - a.at; }).slice(0, 30);
 }
 function vpAdd_(p) {
   const t = String(p.t || '').slice(0, 6000), id = String(p.id || Utilities.getUuid());
@@ -198,6 +199,26 @@ function vpDel_(p) {
   const r = table_(SH.VP).rows.find(function (x) { return String(x.Id) === String(p.id); });
   if (r) { sh.deleteRow(r._row); log_('', p.who, 'Xóa một bài cũ học văn phong'); }
   return { ok: true };
+}
+
+/* ---------------- Bài đã duyệt: lưu tệp vào Drive + làm văn phong ---------------- */
+// Thư mục: <THU_MUC_ANH_ID>/BaiDaDuyet/<Tên bác sĩ>/<Mã ca>.txt. Duyệt lại thì ghi đè tệp cũ.
+function saveBai_(p) {
+  const t = String(p.t || '').slice(0, 20000);
+  if (t.length < 80) throw new Error('Bài quá ngắn');
+  const who = String(p.who || '').trim() || 'Chưa rõ bác sĩ';
+  const dir = childFolder_(childFolder_(rootFolder_(), 'BaiDaDuyet'), who.replace(/[\\/:*?"<>|]/g, '-').slice(0, 80));
+  const name = String(p.code || 'Bai').replace(/[\\/:*?"<>|]/g, '-') + '.txt';
+  const head = 'Mã ca: ' + (p.code || '') + '\nBác sĩ: ' + who + '\nKênh: ' + (p.channel || '') +
+    '\nDuyệt lúc: ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm') + '\n\n';
+  const it = dir.getFilesByName(name);
+  if (it.hasNext()) it.next().setContent(head + t); else dir.createFile(name, head + t, MimeType.PLAIN_TEXT);
+  const id = String(p.id || ('bai-' + (p.code || Utilities.getUuid())));
+  const r = table_(SH.VP).rows.find(function (x) { return String(x.Id) === id; });
+  if (r) setCells_(SH.VP, r._row, { NoiDung: t.slice(0, 6000), LuuLuc: new Date() });
+  else append_(SH.VP, { Id: id, BacSi: who, NoiDung: t.slice(0, 6000), LuuLuc: new Date() });
+  log_(p.code || '', who, 'Lưu bài đã duyệt vào Drive (BaiDaDuyet) và văn phong');
+  return { ok: true, path: 'BaiDaDuyet/' + who + '/' + name };
 }
 
 function createCase_(p) {

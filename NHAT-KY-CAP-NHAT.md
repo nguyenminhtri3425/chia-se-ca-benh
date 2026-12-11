@@ -38,9 +38,39 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
   - có thấy menu "Ca bệnh an toàn" trong Sheet không;
   - chân trang ghi phiên bản nào, có khung lỗi đỏ không.
 - Khi chạy được: kiểm tra Sheet có dữ liệu, có tab VanPhong, có thư mục ChuKy và AnhAnDanh.
-- Muốn Claude viết bài trên bản Google Sheet: cần đặt khóa Claude API (xem bảng ở mục 0.3.2).
+- Muốn MR T viết bài trên bản Google Sheet: cần đặt khóa Claude API (xem bảng ở mục 0.3.2).
+- Bản 0.4 đổi Code.gs: cần dán lại Code.gs vào Apps Script và tạo Phiên bản mới thì bài duyệt mới lưu được vào Drive.
+- Trên Drive, ngoài 3 tệp chính, app tự tạo các thư mục con ChuKy, AnhAnDanh, BaiDaDuyet. Đó là dữ liệu của app, không phải tệp thừa.
 
 ---
+
+## 0.4 · 11/12/2026
+
+**Đổi cả Code.gs và Index.html.** Muốn lưu bài vào Drive trên bản Google Sheet thì phải dán lại Code.gs vào Apps Script, rồi Triển khai › Quản lý bản triển khai › Phiên bản mới.
+
+**Bước 2 · Đồng ý**
+- Bỏ ô tick riêng "Đồng ý cho AI xử lý ảnh".
+- Thay vào đó, mục "Mục đích" (bắt buộc) ghi thêm: bài viết được soạn với sự hỗ trợ của công cụ AI, chỉ dùng ảnh đã che thông tin.
+
+**Bước 5 · MR T viết bài kiểu báo chí**
+- Một bài báo hoàn chỉnh, thay cho 3 bản ngắn trước đây:
+  - 2 phương án tiêu đề (nút "Dùng tiêu đề này" để đổi);
+  - sapo;
+  - thân bài 600–900 chữ: mở bài kể ca, điểm đặc biệt, chẩn đoán, phần giáo dục có tiêu đề phụ, điều trị, kết quả, dấu hiệu nên đi khám.
+- Không biểu tượng cảm xúc, không hashtag, không tên bệnh viện, máy móc, hotline.
+- Nhận định và lời dặn bác sĩ tick được chèn vào giữa bài thành lời trích:
+  - BS.Hùng cho biết: “…”
+  - BS.Hùng khuyến cáo: “…”
+- Tên rút gọn lấy từ ô "Bác sĩ phụ trách" ở bước 1. Ví dụ: "BS.CKII Nguyễn Quốc Hùng" → "BS.Hùng".
+- Có bài cũ của bác sĩ thì viết thêm bản "Văn phong bác sĩ", cùng khung bài báo.
+
+**Lưu bài để học văn phong**
+- Bấm "Duyệt bài" ở bước 6 là bài tự lưu vào thư viện văn phong của bác sĩ đó. Duyệt lại thì ghi đè, không trùng.
+- Bản Google Sheet lưu thêm:
+  - tệp `.txt` vào Drive: `BaiDaDuyet/<Tên bác sĩ>/<Mã ca>.txt`;
+  - một dòng trong tab VanPhong.
+- Thư viện giữ tối đa 30 bài mỗi bác sĩ (trước là 12). MR T dùng 3 bài mới nhất.
+- Nút **"Xuất tất cả bài (.txt)"** tải toàn bộ bài của một bác sĩ thành một tệp, để tổng hợp văn phong.
 
 ## 0.3.3 · 11/12/2026
 
