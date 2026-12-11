@@ -9,7 +9,7 @@
 window.__errs=0;function __showErr(m){if(/ResizeObserver loop|^Script error\.?$/.test(String(m)))return;if(window.__errs++>4)return;var d=document.getElementById('jsErr');if(!d){d=document.createElement('div');d.id='jsErr';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#b3261e;color:#fff;font:13px/1.45 system-ui,sans-serif;padding:10px 12px;white-space:pre-wrap;max-height:40vh;overflow:auto';(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?'\n':'Có lỗi, chụp màn hình này gửi người hỗ trợ:\n')+m}
 window.addEventListener('error',function(e){if(/ResizeObserver loop/.test(e.message||'')){e.stopImmediatePropagation();return}__showErr((e.message||'Lỗi')+(e.lineno?' · dòng '+e.lineno+':'+(e.colno||''):''))});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;__showErr('Promise: '+(r&&(r.stack||r.message)||r))});</script>
-<meta name="claude:search" content="Ứng dụng di động tiếng Việt giúp bác sĩ đưa hình ảnh ca bệnh lên truyền thông theo 6 bước có khóa: tạo ca với mã ẩn danh, lấy đồng ý của người bệnh bằng checklist và chữ ký tay trên màn hình, che thông tin trên ảnh ngay trên máy (có tự dò chữ, mũi tên, khoanh, cắt ảnh), nhập tóm tắt, nhờ Claude viết nháp bài và thẻ tóm tắt kiểu poster, rồi bác sĩ duyệt. Có trang giấy phép mã nguồn mở, căn cứ pháp lý và miễn trừ trách nhiệm. Giao diện trắng sạch và xanh aqua (Pantone Aqua Splash) kiểu phòng khám, có thanh tiến trình. Giống công cụ quản lý đồng ý (consent) và ẩn danh ảnh y khoa.">
+<meta name="claude:search" content="Ứng dụng di động tiếng Việt giúp bác sĩ đưa hình ảnh ca bệnh lên truyền thông theo 6 bước có khóa: tạo ca với mã ẩn danh, lấy đồng ý của người bệnh bằng checklist và chữ ký tay trên màn hình, che thông tin trên ảnh ngay trên máy (có tự dò chữ, mũi tên, khoanh, cắt ảnh), nhập tóm tắt, nhờ MR T viết nháp bài và thẻ tóm tắt kiểu poster, rồi bác sĩ duyệt. Có trang giấy phép mã nguồn mở, căn cứ pháp lý và miễn trừ trách nhiệm. Giao diện trắng sạch và xanh aqua (Pantone Aqua Splash) kiểu phòng khám, có thanh tiến trình. Giống công cụ quản lý đồng ý (consent) và ẩn danh ảnh y khoa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
@@ -176,7 +176,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
 
 <section id="v-home">
   <h1>Đưa ca bệnh lên truyền thông, an toàn từ bước đầu</h1>
-  <p class="lead">Sáu bước trên điện thoại: tạo ca, người bệnh đồng ý, che thông tin trên ảnh, tóm tắt, Claude viết nháp, bác sĩ duyệt. Ảnh được ẩn danh ngay trên máy trước khi đi đâu khác.</p>
+  <p class="lead">Sáu bước trên điện thoại: tạo ca, người bệnh đồng ý, che thông tin trên ảnh, tóm tắt, MR T viết nháp, bác sĩ duyệt. Ảnh được ẩn danh ngay trên máy trước khi đi đâu khác.</p>
   <div class="acts"><button class="btn pri grow" id="newCase" type="button">+ Tạo ca mới</button></div>
   <div id="storeWarn" class="warnbox" hidden>Trình duyệt này không cho lưu dữ liệu. Ca chỉ tồn tại tới khi đóng trang.</div>
   <h2>Các ca trên máy này</h2>
@@ -189,13 +189,13 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <li>Bước 3 có nút “Tự dò chữ trên ảnh” (tesseract.js, chạy trên máy, ảnh không rời thiết bị): tự che dòng chữ giống tên, ngày, mã số và gợi ý các dòng khác. Có thêm mũi tên, khoanh, nhãn chữ và cắt ảnh. Che mặt tự động dự kiến ở bản sau.</li>
     <li>Dữ liệu chỉ nằm trong trình duyệt của máy này, chia hai kho: hồ sơ đồng ý (có danh tính) và gói truyền thông (chỉ mã ca). Chưa có đồng bộ, phân quyền theo bệnh viện.</li>
     <li>Checklist đồng ý đang dùng bản dựng theo Luật BVDLCN 91/2025, NĐ 356/2025, Luật KBCB 15/2023, BLDS Điều 32. Khi có mẫu đồng ý riêng của bệnh viện, nội dung mẫu đó sẽ thay thế. Cần pháp chế rà trước khi dùng thật.</li>
-    <li>Claude chỉ nhận ảnh đã ẩn danh và chỉ khi người bệnh cho phép. Claude chỉ gợi ý nhận định và lời dặn; chỉ ý bác sĩ tick xác nhận mới được dùng, bài chỉ được xuất sau khi bác sĩ duyệt.</li>
+    <li>MR T chỉ nhận ảnh đã ẩn danh và chỉ khi người bệnh cho phép. MR T chỉ gợi ý nhận định và lời dặn; chỉ ý bác sĩ tick xác nhận mới được dùng, bài chỉ được xuất sau khi bác sĩ duyệt.</li>
   </ul>
 </section>
 
 <section id="v-about" hidden>
   <h1>Giới thiệu</h1>
-  <p class="lead">Ca bệnh an toàn · phiên bản 0.3.2 · 12/2026</p>
+  <p class="lead">Ca bệnh an toàn · phiên bản 0.3.3 · 12/2026</p>
   <p>Ứng dụng giúp bác sĩ chia sẻ ca bệnh lên mạng xã hội cho mục đích <b>giáo dục sức khỏe</b>. Mỗi bài viết có đồng ý của người bệnh, ảnh đã ẩn danh và nội dung bác sĩ đã duyệt.</p>
   <h2>Dành cho ai</h2>
   <ul class="notes">
@@ -208,13 +208,13 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <li><b>Đồng ý:</b> người bệnh tự tick từng mục và ký tay trên máy.</li>
     <li><b>Ảnh và ẩn danh:</b> che thông tin ngay trên máy; có công cụ tự dò chữ, mũi tên, khoanh vùng, cắt ảnh; ảnh ghép 2 khung được tách thành ảnh Trước và Sau.</li>
     <li><b>Tóm tắt:</b> bác sĩ nhập chẩn đoán, điều trị, kết quả, lời nhắn.</li>
-    <li><b>Claude viết nháp:</b> 3 giọng văn, thẻ tóm tắt, y văn gợi ý; nhận định và lời dặn có ô tick để bác sĩ chọn; có thể viết theo văn phong các bài cũ của bác sĩ.</li>
+    <li><b>MR T viết nháp:</b> 3 giọng văn, thẻ tóm tắt, y văn gợi ý; nhận định và lời dặn có ô tick để bác sĩ chọn; có thể viết theo văn phong các bài cũ của bác sĩ. MR T là trợ lý AI của ứng dụng, chạy trên mô hình Claude của Anthropic.</li>
     <li><b>Bác sĩ duyệt:</b> kiểm tra từ ngữ quảng cáo và thông tin định danh, xác nhận rồi mới xuất bài và thẻ.</li>
   </ol>
   <h2>Nguyên tắc</h2>
   <ul class="notes">
     <li><b>Đồng ý trước:</b> không có đồng ý thì không có ảnh. Người bệnh có thể rút đồng ý; khi đó các bước sau bị khóa và có nút xóa dữ liệu.</li>
-    <li><b>Ẩn danh trên máy:</b> ảnh gốc không rời thiết bị. Claude chỉ nhận ảnh đã che và tóm tắt không tên, không mã ca.</li>
+    <li><b>Ẩn danh trên máy:</b> ảnh gốc không rời thiết bị. MR T chỉ nhận ảnh đã che và tóm tắt không tên, không mã ca.</li>
     <li><b>AI gợi ý, bác sĩ quyết:</b> chỉ ý bác sĩ tick mới được dùng; bác sĩ chịu trách nhiệm chuyên môn.</li>
     <li><b>Không quảng cáo:</b> không giá, cam kết kết quả, lời cảm ơn của bệnh nhân hay kêu gọi đặt lịch.</li>
     <li><b>Lưu vết:</b> mỗi thao tác quan trọng được ghi vào nhật ký của ca.</li>
@@ -228,7 +228,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <ul class="notes">
     <li>Một trang HTML chạy trên điện thoại, không cần cài đặt.</li>
     <li>Tự dò chữ: tesseract.js, chạy trên máy.</li>
-    <li>Viết nháp: Claude (Anthropic). Lưu trữ: Google Apps Script, Sheet, Drive.</li>
+    <li>Viết nháp: MR T, trợ lý AI chạy trên mô hình Claude của Anthropic. Lưu trữ: Google Apps Script, Sheet, Drive.</li>
     <li>Phông chữ Be Vietnam Pro.</li>
   </ul>
   <div class="acts"><button class="btn grow" type="button" id="abLegal">Giấy phép · Căn cứ pháp lý · Miễn trừ trách nhiệm</button></div>
@@ -246,12 +246,12 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <h2>1. Miễn trừ trách nhiệm</h2>
   <ul class="notes">
     <li><b>Công cụ hỗ trợ quy trình, không phải thiết bị y tế.</b> Ứng dụng không chẩn đoán, không đưa ra chỉ định điều trị và không thay thế ý kiến chuyên môn của bác sĩ. Nhận định và lời dặn do AI gợi ý chỉ để bác sĩ tham khảo; chỉ ý bác sĩ tick xác nhận mới được dùng và bác sĩ chịu trách nhiệm về các ý đó.</li>
-    <li><b>AI và công cụ tự dò chữ có thể sai hoặc sót.</b> Bản nháp của Claude, các gợi ý che chữ và mọi chú thích chỉ để bác sĩ tham khảo. Bác sĩ phải tự kiểm tra toàn bộ ảnh và nội dung trước khi duyệt.</li>
+    <li><b>AI và công cụ tự dò chữ có thể sai hoặc sót.</b> Bản nháp của MR T, các gợi ý che chữ và mọi chú thích chỉ để bác sĩ tham khảo. Bác sĩ phải tự kiểm tra toàn bộ ảnh và nội dung trước khi duyệt.</li>
     <li><b>Người duyệt chịu trách nhiệm.</b> Dòng “Nội dung được xác nhận bởi bác sĩ chuyên khoa có chuyên môn” chỉ được in sau khi bác sĩ bấm duyệt ở bước 6. Người bấm duyệt xác nhận mình là bác sĩ chuyên khoa có chuyên môn phù hợp với ca bệnh và chịu trách nhiệm về nội dung chuyên môn của bài và thẻ.</li>
     <li><b>Mẫu đồng ý chỉ để tham khảo.</b> Checklist được dựng theo các quy định nêu ở mục 2, không phải tư vấn pháp lý. Pháp chế của cơ sở khám chữa bệnh cần rà soát, hoặc thay bằng mẫu của bệnh viện, trước khi dùng thật.</li>
     <li><b>Nội dung giáo dục sức khỏe, không phải quảng cáo.</b> Ứng dụng chặn các cụm từ mang giọng quảng cáo, nhưng không bảo đảm phát hiện hết. Nếu đơn vị dùng nội dung cho mục đích quảng cáo dịch vụ khám chữa bệnh, phải làm đủ thủ tục quảng cáo theo pháp luật.</li>
-    <li><b>Dữ liệu do đơn vị sử dụng quản lý.</b> Dữ liệu nằm trên trình duyệt của máy đang dùng, hoặc trên Google Sheet và Drive của tài khoản đơn vị kết nối. Ứng dụng không gửi dữ liệu về máy chủ của bên phát triển. Ảnh chỉ gửi tới Claude (Anthropic) khi người bệnh đã đồng ý cho AI xử lý ảnh đã ẩn danh. Đơn vị chịu trách nhiệm phân quyền, bảo mật tài khoản và lưu trữ theo quy định.</li>
-    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.3.2), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
+    <li><b>Dữ liệu do đơn vị sử dụng quản lý.</b> Dữ liệu nằm trên trình duyệt của máy đang dùng, hoặc trên Google Sheet và Drive của tài khoản đơn vị kết nối. Ứng dụng không gửi dữ liệu về máy chủ của bên phát triển. Ảnh chỉ gửi tới MR T (mô hình Claude của Anthropic) khi người bệnh đã đồng ý cho AI xử lý ảnh đã ẩn danh. Đơn vị chịu trách nhiệm phân quyền, bảo mật tài khoản và lưu trữ theo quy định.</li>
+    <li><b>Cung cấp nguyên trạng.</b> Ứng dụng là bản thử nghiệm (phiên bản 0.3.3), có thể còn lỗi. Trong phạm vi pháp luật cho phép, bên phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ việc dùng ứng dụng sai quy trình, bỏ qua bước kiểm tra, hoặc đăng nội dung chưa được người bệnh đồng ý.</li>
   </ul>
 
   <h2>2. Căn cứ pháp lý tại Việt Nam</h2>
@@ -348,7 +348,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
 
 <section id="v-4" hidden>
   <h1>Bước 4 · Bác sĩ tóm tắt</h1>
-  <p class="lead">3–5 dòng. Chẩn đoán, điều trị và kết quả do bác sĩ nhập; Claude chỉ dùng đúng các dữ kiện này.</p>
+  <p class="lead">3–5 dòng. Chẩn đoán, điều trị và kết quả do bác sĩ nhập; MR T chỉ dùng đúng các dữ kiện này.</p>
   <div class="panel">
     <div id="infoBox">
       <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
@@ -367,21 +367,21 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
     <textarea id="sMsg" rows="2" placeholder="VD: Người cao tuổi té chống tay cần chụp X-quang sớm, không tự nắn"></textarea>
   </div>
   <div id="sWarn"></div>
-  <div class="acts"><button class="btn pri grow" id="s4Go" type="button">Sang bước Claude xử lý</button></div>
+  <div class="acts"><button class="btn pri grow" id="s4Go" type="button">Sang bước MR T xử lý</button></div>
 </section>
 
 <section id="v-5" hidden>
-  <h1>Bước 5 · Claude viết nháp</h1>
+  <h1>Bước 5 · MR T viết nháp</h1>
   <div id="aiSend" class="okbox"></div>
   <details id="vpBox" class="vp"><summary><b>Văn phong của bác sĩ</b> · <span id="vpCount"></span></summary>
-    <p class="note">Dán hoặc tải lên (.txt) các bài bác sĩ đã đăng. Claude học giọng văn, cách xưng hô, mở bài, kết bài; không chép nội dung. Xóa tên, ngày, mã bệnh nhân trong bài cũ trước khi lưu. Bài lưu theo tên bác sĩ ở bước 1: trên máy này, và trong tab VanPhong của Google Sheet khi đã kết nối (dùng chung mọi máy).</p>
+    <p class="note">Dán hoặc tải lên (.txt) các bài bác sĩ đã đăng. MR T học giọng văn, cách xưng hô, mở bài, kết bài; không chép nội dung. Xóa tên, ngày, mã bệnh nhân trong bài cũ trước khi lưu. Bài lưu theo tên bác sĩ ở bước 1: trên máy này, và trong tab VanPhong của Google Sheet khi đã kết nối (dùng chung mọi máy).</p>
     <textarea id="vpText" rows="5" placeholder="Dán một bài cũ vào đây (từ Facebook, Word…)"></textarea>
     <div class="acts" style="margin:8px 0"><button class="btn" id="vpAdd" type="button">Lưu bài này</button><label class="btn" for="vpFile" style="cursor:pointer">Tải tệp .txt</label><input type="file" id="vpFile" accept=".txt,.md,text/plain" multiple hidden></div>
     <ul class="pick" id="vpList"></ul>
     <label class="ck" id="vpUseL"><input type="checkbox" id="vpUse" checked><span>Viết thêm một bản theo văn phong này</span></label>
   </details>
   <div class="acts">
-    <button class="btn pri grow" id="aiGo" type="button">Nhờ Claude xử lý</button>
+    <button class="btn pri grow" id="aiGo" type="button">Nhờ MR T xử lý</button>
     <button class="btn" id="aiLocal" type="button">Tự soạn từ tóm tắt</button>
   </div>
   <div id="aiStat" class="note"></div>
@@ -420,7 +420,7 @@ table.lic{width:100%;border-collapse:collapse;font-size:14px}table.lic th,table.
   <div id="rvDone" hidden></div>
 </section>
 </main>
-<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3.2 · 09/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
+<footer class="wrap foot"><p id="appVer" style="margin:0 0 6px">Phiên bản 0.3.3 · 11/12/2026</p><button type="button" id="toAbout" style="margin-right:16px">Giới thiệu</button><button type="button" id="toLegal">Giấy phép mã nguồn mở · Căn cứ pháp lý · Miễn trừ trách nhiệm</button><p>Công cụ hỗ trợ truyền thông giáo dục sức khỏe. Không chẩn đoán, không thay thế ý kiến chuyên môn; bác sĩ duyệt và chịu trách nhiệm nội dung.</p></footer>
 
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-label="Che và chú thích ảnh">
   <div class="edbar"><b id="edHint">Kéo ngón tay để vẽ ô đen</b><span id="edInfo"></span></div>
@@ -467,7 +467,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const SPECS=['Chấn thương chỉnh hình','Tim mạch','Tiêu hóa – Gan mật','Hô hấp','Thần kinh','Ung bướu','Nhi khoa','Sản phụ khoa','Da liễu','Răng hàm mặt','Tai mũi họng','Mắt','Chẩn đoán hình ảnh','Ngoại tổng quát','Nội tiết','Thận – Tiết niệu','Cơ xương khớp','Khác'];
-const STEPN=['Tạo ca','Đồng ý','Ảnh','Tóm tắt','Claude','Duyệt'];
+const STEPN=['Tạo ca','Đồng ý','Ảnh','Tóm tắt','MR T','Duyệt'];
 const CHANNELS=['Facebook','TikTok','YouTube','Website','Hội nghị khoa học','Tài liệu đào tạo'];
 const T={
  purpose:'Tôi đã được giải thích mục đích: chia sẻ kiến thức y khoa trên kênh truyền thông của bác sĩ/bệnh viện, không nhằm quảng cáo.',
@@ -818,13 +818,13 @@ $('#vpAdd').onclick=async()=>{if(await vpAddText($('#vpText').value)){$('#vpText
 $('#vpFile').onchange=async e=>{let k=0;for(const f of [...e.target.files]){if(f.size>300000){toast(f.name+' quá lớn');continue}if(await vpAddText(await f.text()))k++}e.target.value='';if(k)toast(`Đã lưu ${k} bài cũ`)};
 $('#vpList').addEventListener('click',e=>{const b=e.target.closest('[data-vpdel]');if(!b)return;const l=vpList(),[d]=l.splice(+b.dataset.vpdel,1);vpSet(l);r5();if(d&&GS&&cloud.ok)gcall('vpDel',{id:d.id,who:cur.doctor}).catch(()=>toast('Chưa xóa được trên Sheet'))});
 $('#vpUse').onchange=()=>r5();
-function r5(){const n=aiImages(cur).length;vpRender();vpSync();const nv=vpOn()?Math.min(3,vpList().length):0;$('#aiSend').innerHTML=`<b>Gửi cho Claude:</b> tóm tắt ca (không tên, không mã ca)${n?`, ${n} ảnh đã ẩn danh`:''}${nv?`, ${nv} bài cũ của bác sĩ (để học văn phong)`:''}.${cur.scope.ai?'':' Không gửi ảnh vì người bệnh không đồng ý cho AI xử lý ảnh.'} Claude gợi ý nhận định và lời dặn để bác sĩ tick chọn; chỉ ý được tick mới vào bài.${GS?' Bản Google Sheet gửi yêu cầu từ Apps Script tới Claude API.':''}`;
+function r5(){const n=aiImages(cur).length;vpRender();vpSync();const nv=vpOn()?Math.min(3,vpList().length):0;$('#aiSend').innerHTML=`<b>Gửi cho MR T:</b> tóm tắt ca (không tên, không mã ca)${n?`, ${n} ảnh đã ẩn danh`:''}${nv?`, ${nv} bài cũ của bác sĩ (để học văn phong)`:''}.${cur.scope.ai?'':' Không gửi ảnh vì người bệnh không đồng ý cho AI xử lý ảnh.'} MR T gợi ý nhận định và lời dặn để bác sĩ tick chọn; chỉ ý được tick mới vào bài.${GS?' Bản Google Sheet gửi yêu cầu từ Apps Script tới Claude API.':''}`;
  if(cur.ai)showAI();$('#s5Go').disabled=!cur.post}
 async function shrinkUrl(u,max){const im=await loadImg(u);const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.88)}
 async function shrink(u,max){const im=await loadImg(u);const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.88))}
 let aiBusy=false;
-$('#aiGo').onclick=async()=>{if(aiBusy)return;aiBusy=true;const st=$('#aiStat'),b=$('#aiGo');b.disabled=true;st.innerHTML='<span class="spin"></span> Đang kết nối Claude…';
- let viaSheet=false;try{const sm=await getSm();viaSheet=!sm&&cloud.ok&&!!(cloud.info&&cloud.info.coClaude);if(!sm&&!viaSheet){st.innerHTML=cloud.ok?'<b>Claude chưa được bật cho bản Google Sheet.</b> Người quản trị mở Sheet › menu <b>Ca bệnh an toàn › Đặt khóa Claude API</b>, dán khóa API, rồi tải lại trang. Trong lúc chờ, bấm “Tự soạn từ tóm tắt” để có bản nháp.':GS?'<b>Không kết nối được Sheet</b> nên chưa gọi được Claude. Tải lại trang rồi thử lại, hoặc bấm “Tự soạn từ tóm tắt”.':'<b>Bản xem thử này không có Claude đi kèm</b> (ví dụ bản trên GitHub Pages). Claude chỉ viết bài khi mở bằng bản demo trên claude.ai, hoặc bản Google Sheet đã đặt khóa Claude API. Ở đây, bấm “Tự soạn từ tóm tắt” để có bản nháp từ tóm tắt.';return}
+$('#aiGo').onclick=async()=>{if(aiBusy)return;aiBusy=true;const st=$('#aiStat'),b=$('#aiGo');b.disabled=true;st.innerHTML='<span class="spin"></span> Đang kết nối MR T…';
+ let viaSheet=false;try{const sm=await getSm();viaSheet=!sm&&cloud.ok&&!!(cloud.info&&cloud.info.coClaude);if(!sm&&!viaSheet){st.innerHTML=cloud.ok?'<b>MR T chưa được bật cho bản Google Sheet.</b> Người quản trị mở Sheet › menu <b>Ca bệnh an toàn › Đặt khóa Claude API</b>, dán khóa API, rồi tải lại trang. Trong lúc chờ, bấm “Tự soạn từ tóm tắt” để có bản nháp.':GS?'<b>Không kết nối được Sheet</b> nên chưa gọi được MR T. Tải lại trang rồi thử lại, hoặc bấm “Tự soạn từ tóm tắt”.':'<b>Bản xem thử này không có MR T đi kèm</b> (ví dụ bản trên GitHub Pages). MR T chỉ viết bài khi mở bằng bản demo trên claude.ai, hoặc bản Google Sheet đã đặt khóa Claude API. Ở đây, bấm “Tự soạn từ tóm tắt” để có bản nháp từ tóm tắt.';return}
   const imgs=aiImages(cur);let blobs=[],urls=[];if(imgs.length){if(sm){let lim=null;try{lim=await sm.limits()}catch(e){}if(lim&&lim.images)blobs=(await Promise.all(imgs.map(i=>shrink(i.data,1280)))).filter(Boolean)}else urls=await Promise.all(imgs.map(i=>shrinkUrl(i.data,1280)))}
   const nImg=sm?blobs.length:urls.length;
   const vp=vpOn()?vpList().slice(0,3):[];
@@ -844,13 +844,13 @@ Trả về DUY NHẤT một JSON hợp lệ, không markdown:
 Thẻ: không tên hay chữ viết tắt tên người bệnh, không khẩu hiệu quảng cáo kiểu "hiệu quả tối đa".
 ${vp.length?'Bài cũ của chính bác sĩ này, CHỈ để học văn phong:\n'+vp.map((v,i)=>`<bai_cu so="${i+1}">\n${v.t.slice(0,1800)}\n</bai_cu>`).join('\n')+'\n':''}Dữ kiện ca:
 ${facts(cur)}`;
-  let text='';if(sm){const r=await sm(prompt,{images:blobs.length?blobs:undefined,modelTier:'default',onText:({text})=>{st.innerHTML=`<span class="spin"></span> Claude đang viết… ${text.length} ký tự`}});text=r.text}
-  else{st.innerHTML='<span class="spin"></span> Claude đang viết qua Google Sheet… có thể mất khoảng một phút';const r=await gcall('claude',{code:cur.code,prompt,images:urls,who:cur.doctor});text=r.text}
+  let text='';if(sm){const r=await sm(prompt,{images:blobs.length?blobs:undefined,modelTier:'default',onText:({text})=>{st.innerHTML=`<span class="spin"></span> MR T đang viết… ${text.length} ký tự`}});text=r.text}
+  else{st.innerHTML='<span class="spin"></span> MR T đang viết qua Google Sheet… có thể mất khoảng một phút';const r=await gcall('claude',{code:cur.code,prompt,images:urls,who:cur.doctor});text=r.text}
   const m=String(text||'').match(/\{[\s\S]*\}/);if(!m)throw {message:'parse'};const j=JSON.parse(m[0]);
   cur.ai={quan_sat:[].concat(j.quan_sat||[]).map(String),canh_bao:[].concat(j.canh_bao||[]).map(String),nhan_dinh:normND(j.nhan_dinh),loi_dan:normLD(j.loi_dan),y_van:[].concat(j.y_van||[]).filter(v=>v&&typeof v==='object'),tu_khoa_pubmed:String(j.tu_khoa_pubmed||''),bai_viet:[].concat(j.bai_viet||[]).filter(v=>v&&v.noi_dung).map(v=>({giong:String(v.giong||'Bản nháp'),tieu_de:String(v.tieu_de||''),noi_dung:String(v.noi_dung)})),the:normThe(j.the),by:'claude',sentImages:nImg};
   if(!cur.ai.bai_viet.length)throw {message:'empty'};
-  cur.aiPick={nd:[],ld:[]};cur.postIdx=0;cur.post=compose(cur.ai.bai_viet[0]);cur.card=null;log(cur,`Claude viết nháp (${nImg} ảnh ẩn danh gửi kèm${vp.length?`, ${vp.length} bài cũ để học văn phong`:''})`,viaSheet);save();st.textContent='';showAI();renderRail();$('#s5Go').disabled=false}
- catch(e){st.textContent=e&&e.code==='not_granted'?'Chưa được cấp quyền dùng Claude. Bạn vẫn có thể tự soạn từ tóm tắt.':e&&e.code==='rate_limited'?'Claude đang quá tải. Thử lại sau ít phút.':viaSheet&&e&&e.message?e.message:'Claude chưa trả kết quả dùng được. Thử lại hoặc tự soạn từ tóm tắt.'}
+  cur.aiPick={nd:[],ld:[]};cur.postIdx=0;cur.post=compose(cur.ai.bai_viet[0]);cur.card=null;log(cur,`MR T viết nháp (${nImg} ảnh ẩn danh gửi kèm${vp.length?`, ${vp.length} bài cũ để học văn phong`:''})`,viaSheet);save();st.textContent='';showAI();renderRail();$('#s5Go').disabled=false}
+ catch(e){st.textContent=e&&e.code==='not_granted'?'Chưa được cấp quyền dùng MR T. Bạn vẫn có thể tự soạn từ tóm tắt.':e&&e.code==='rate_limited'?'MR T đang quá tải. Thử lại sau ít phút.':viaSheet&&e&&e.message?e.message:'MR T chưa trả kết quả dùng được. Thử lại hoặc tự soạn từ tóm tắt.'}
  finally{aiBusy=false;b.disabled=false}};
 $('#aiLocal').onclick=()=>{const s=cur.summary,sc=cur.scope;const who=sc.info&&(s.sex||s.age)?`người bệnh ${[s.sex?s.sex.toLowerCase():'',s.age?s.age+' tuổi':''].filter(Boolean).join(', ')}`:'một người bệnh';
  const body=[`Ca bệnh ${cur.specialty.toLowerCase()}: ${who} được chẩn đoán ${s.dx.charAt(0).toLowerCase()+s.dx.slice(1)}.`,s.tx?`Điều trị: ${s.tx}.`:'',s.out?`Kết quả: ${s.out}.`:'',`Điều bác sĩ muốn nhắn gửi: ${s.msg}.`].filter(Boolean).join('\n\n').replace(/\.\./g,'.');
@@ -861,10 +861,10 @@ function normLD(a){return[].concat(a||[]).map(v=>String(v||'').trim()).filter(v=
 function picked(c){const a=c.ai||{},k=c.aiPick||{};return{nd:(k.nd||[]).map(i=>(a.nhan_dinh||[])[i]).filter(Boolean),ld:(k.ld||[]).map(i=>(a.loi_dan||[])[i]).filter(Boolean)}}
 function compose(p){let t=(p.tieu_de?p.tieu_de+'\n\n':'')+p.noi_dung.trim();const k=picked(cur);if(k.nd.length)t+='\n\nNhận định của bác sĩ:\n'+k.nd.map(v=>'• '+v.y).join('\n');if(k.ld.length)t+='\n\nLời dặn của bác sĩ:\n'+k.ld.map(v=>'• '+v).join('\n');if(!/đồng ý của người bệnh/i.test(t))t+='\n\n'+FOOT;return t}
 function showAI(){const a=cur.ai;const o=$('#aiOut');cur.aiPick=cur.aiPick||{nd:[],ld:[]};const pk=cur.aiPick;const li=arr=>arr.map(v=>`<li>${esc(v)}</li>`).join('');
- o.innerHTML=(a.canh_bao.length?`<div class="warnbox"><b>Claude thấy có thể còn thông tin định danh trên ảnh:</b><ul class="obs">${li(a.canh_bao)}</ul>Quay lại bước 3 để che thêm.</div>`:'')+
+ o.innerHTML=(a.canh_bao.length?`<div class="warnbox"><b>MR T thấy có thể còn thông tin định danh trên ảnh:</b><ul class="obs">${li(a.canh_bao)}</ul>Quay lại bước 3 để che thêm.</div>`:'')+
  (a.quan_sat.length?`<h2>Dấu hiệu nhìn thấy trên ảnh</h2><p class="note">Để bác sĩ đối chiếu, không phải chẩn đoán.</p><ul class="obs">${li(a.quan_sat)}</ul>`:'')+
  ((a.nhan_dinh||[]).length||(a.loi_dan||[]).length?`<div class="warnbox">Gợi ý của AI, không phải chẩn đoán. Chỉ ý bác sĩ <b>tick</b> mới được đưa vào bài; bác sĩ chịu trách nhiệm về nội dung đã chọn.</div>`:'')+
- ((a.nhan_dinh||[]).length?`<h2>Claude nhận định · bác sĩ tick để xác nhận</h2><ul class="pick">${a.nhan_dinh.map((v,i)=>`<li><label><input type="checkbox" data-nd="${i}"${pk.nd.includes(i)?' checked':''}><span>${esc(v.y)}${v.doi_chieu?`<span class="tag${v.doi_chieu==='khớp'?'':' no'}">${v.doi_chieu==='khớp'?'khớp chẩn đoán':v.doi_chieu==='khác'?'khác chẩn đoán':'chưa chắc'}</span>`:''}${v.dau_hieu?`<span class="why">Căn cứ: ${esc(v.dau_hieu)}</span>`:''}</span></label></li>`).join('')}</ul>`:'')+
+ ((a.nhan_dinh||[]).length?`<h2>MR T nhận định · bác sĩ tick để xác nhận</h2><ul class="pick">${a.nhan_dinh.map((v,i)=>`<li><label><input type="checkbox" data-nd="${i}"${pk.nd.includes(i)?' checked':''}><span>${esc(v.y)}${v.doi_chieu?`<span class="tag${v.doi_chieu==='khớp'?'':' no'}">${v.doi_chieu==='khớp'?'khớp chẩn đoán':v.doi_chieu==='khác'?'khác chẩn đoán':'chưa chắc'}</span>`:''}${v.dau_hieu?`<span class="why">Căn cứ: ${esc(v.dau_hieu)}</span>`:''}</span></label></li>`).join('')}</ul>`:'')+
  ((a.loi_dan||[]).length?`<h2>Lời dặn gợi ý · bác sĩ tick để dặn</h2><ul class="pick">${a.loi_dan.map((v,i)=>`<li><label><input type="checkbox" data-ld="${i}"${pk.ld.includes(i)?' checked':''}><span>${esc(v)}</span></label></li>`).join('')}</ul><div style="margin:8px 0"><button class="btn" type="button" id="ldCard">Dùng lời dặn đã tick làm lời nhắn trên thẻ</button></div><p class="note" id="pkNote" aria-live="polite"></p>`:'')+
  (a.y_van.length||a.tu_khoa_pubmed?`<h2>Y văn gợi ý</h2><p class="note">Cần bác sĩ kiểm chứng trước khi trích dẫn.</p><ul class="obs">${a.y_van.map(v=>`<li><b>${esc(v.chu_de)}</b>${v.nguon?' · '+esc(v.nguon):''}${v.vi_sao?'<br><span class="note">'+esc(v.vi_sao)+'</span>':''}</li>`).join('')}</ul>${a.tu_khoa_pubmed?`<p><a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(a.tu_khoa_pubmed)}" target="_blank" rel="noopener">Tìm trên PubMed: ${esc(a.tu_khoa_pubmed)}</a></p>`:''}`:'')+
  `<h2>Chọn một bản nháp</h2><div class="tabs" role="group" aria-label="Giọng văn">${a.bai_viet.map((p,i)=>`<button type="button" data-pi="${i}" aria-pressed="${i===(cur.postIdx||0)}">${esc(p.giong)}</button>`).join('')}</div><div class="post" id="postPrev"></div>`;

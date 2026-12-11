@@ -42,6 +42,16 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
 
 ---
 
+## 0.3.3 · 11/12/2026
+
+Chỉ đổi Index.html.
+
+- Đổi tên trợ lý AI trong giao diện từ "Claude" thành **MR T**. Đổi ở thanh bước, tiêu đề bước 5, các nút, thông báo, trang Giới thiệu và trang pháp lý.
+- Vẫn ghi rõ MR T chạy trên mô hình Claude của Anthropic: trang Giới thiệu, mục Công nghệ, mục Quyền riêng tư và bảng giấy phép.
+- Giữ nguyên tên kỹ thuật: menu "Đặt khóa Claude API" trong Sheet, "khóa Claude API", "claude.ai".
+- Không đổi Code.gs nên không cần dán lại. Lỗi trả về từ Sheet vẫn có thể ghi chữ "Claude".
+- Cách dùng đã chọn: viết bài bằng bản demo trên claude.ai (không cần khóa API).
+
 ## 0.3.2 · 09/12/2026
 
 Chỉ đổi Index.html.

@@ -5,7 +5,7 @@
 - **Xem thử trên điện thoại hoặc máy tính:** https://nguyenminhtri3425.github.io/chia-se-ca-benh/
   - Bản xem thử chỉ lưu dữ liệu trong trình duyệt của máy đang dùng, không gửi lên đâu cả.
 - **Bản dùng thật:** chạy trên Google Sheet bằng Apps Script. Xem [Hướng dẫn cài đặt](HUONG-DAN-CAI-DAT.md).
-- **Phiên bản hiện tại:** 0.3.2 · 09/12/2026. Xem [Nhật ký cập nhật](NHAT-KY-CAP-NHAT.md).
+- **Phiên bản hiện tại:** 0.3.3 · 11/12/2026. Xem [Nhật ký cập nhật](NHAT-KY-CAP-NHAT.md).
 
 ![Thẻ tóm tắt mẫu](the-mau.png)
 
@@ -18,8 +18,8 @@
    - Thêm mũi tên, khoanh vùng, cắt ảnh.
    - Tách ảnh ghép 2 khung thành Trước và Sau.
 4. **Tóm tắt:** bệnh sử, chẩn đoán, điều trị, kết quả.
-5. **Claude viết nháp:**
-   - Claude gợi ý nhận định và lời dặn; chỉ ý bác sĩ tick mới được dùng.
+5. **MR T viết nháp** (trợ lý AI chạy trên Claude của Anthropic):
+   - MR T gợi ý nhận định và lời dặn; chỉ ý bác sĩ tick mới được dùng.
    - Có thể viết theo văn phong các bài cũ của bác sĩ.
 6. **Bác sĩ duyệt:** xuất bài viết và thẻ tóm tắt (4:5, 1:1, 9:16).
 
