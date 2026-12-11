@@ -39,10 +39,26 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
   - chân trang ghi phiên bản nào, có khung lỗi đỏ không.
 - Khi chạy được: kiểm tra Sheet có dữ liệu, có tab VanPhong, có thư mục ChuKy và AnhAnDanh.
 - Muốn MR T viết bài trên bản Google Sheet: cần đặt khóa Claude API (xem bảng ở mục 0.3.2).
+- Muốn bác sĩ dùng chung bằng tài khoản của bạn: dùng link `/exec` + khóa Claude API của bạn + tab VanPhongChung (mục 0.4.1). Bản demo claude.ai luôn chạy bằng tài khoản của người mở.
 - Bản 0.4 đổi Code.gs: cần dán lại Code.gs vào Apps Script và tạo Phiên bản mới thì bài duyệt mới lưu được vào Drive.
 - Trên Drive, ngoài 3 tệp chính, app tự tạo các thư mục con ChuKy, AnhAnDanh, BaiDaDuyet. Đó là dữ liệu của app, không phải tệp thừa.
 
 ---
+
+## 0.4.1 · 11/12/2026
+
+**Đổi cả Code.gs và Index.html.** Phải dán lại Code.gs vào Apps Script rồi tạo Phiên bản mới.
+
+**Văn phong chung của đơn vị** (bản Google Sheet)
+- Tab mới **VanPhongChung** trong Sheet, do người quản trị sửa. Bác sĩ không sửa được từ app.
+- Mỗi dòng có cột Loai = "Quy tắc" hoặc "Bài mẫu":
+  - "Quy tắc": một quy tắc mỗi dòng. App tạo sẵn 7 quy tắc kiểu báo chí; sửa, xóa hay thêm tùy ý.
+  - "Bài mẫu": dán cả bài vào cột NoiDung, sau khi bỏ tên người bệnh, ngày và bảng duyệt. Dùng tối đa 3 bài, mỗi bài 3.000 ký tự.
+- Mọi bài MR T viết qua Sheet đều theo quy chuẩn này. Code.gs tự chèn quy chuẩn vào mỗi lần gọi, chạy trên máy chủ Apps Script bằng khóa API của đơn vị.
+- Nếu quy chuẩn mâu thuẫn với văn phong riêng của bác sĩ thì theo quy chuẩn.
+- Ô "Gửi cho MR T" ở bước 5 hiện dòng "Áp dụng văn phong chung của đơn vị (n quy tắc, m bài mẫu)".
+
+**Mô hình dùng:** bác sĩ mở link `/exec` và nhập mã bí mật, không cần tài khoản Claude. MR T chạy bằng khóa API của người quản trị, theo văn phong chung.
 
 ## 0.4 · 11/12/2026
 

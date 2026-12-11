@@ -12,7 +12,7 @@
  *  - Claude chỉ nhận tóm tắt không tên, không mã ca, và ảnh ẩn danh khi người bệnh đồng ý.
  */
 
-const SH = { CFG: 'CaiDat', DY: 'HoSoDongY', GT: 'GoiTruyenThong', ANH: 'Anh', LOG: 'NhatKy', VP: 'VanPhong' };
+const SH = { CFG: 'CaiDat', DY: 'HoSoDongY', GT: 'GoiTruyenThong', ANH: 'Anh', LOG: 'NhatKy', VP: 'VanPhong', VPC: 'VanPhongChung' };
 const HEAD = {
   CaiDat: ['Khoa', 'GiaTri', 'GhiChu'],
   HoSoDongY: ['MaCa', 'ChuyenKhoa', 'BacSi', 'HoTenNguoiBenh', 'NamSinh', 'NguoiKy', 'LyDoDaiDien', 'HoTenDaiDien', 'QuanHe',
@@ -22,7 +22,8 @@ const HEAD = {
     'ThongDiep', 'BaiDuyet', 'KenhDuyet', 'DuyetLuc', 'DaDang', 'CanGoBai', 'DaGoLuc'],
   Anh: ['MaCa', 'FileId', 'Loai', 'Nhan', 'SoOChe', 'TaiLenLuc', 'Link'],
   NhatKy: ['ThoiGian', 'MaCa', 'NguoiThucHien', 'HanhDong'],
-  VanPhong: ['Id', 'BacSi', 'NoiDung', 'LuuLuc']
+  VanPhong: ['Id', 'BacSi', 'NoiDung', 'LuuLuc'],
+  VanPhongChung: ['Loai', 'NoiDung', 'GhiChu']
 };
 const CFG_ROWS = [
   ['MA_BI_MAT', '', 'Chuỗi bí mật app gửi kèm mỗi lần lưu. Tự tạo nếu để trống. Đổi mã = mọi máy phải nhập lại.'],
@@ -94,6 +95,39 @@ function ensure_() {
   const keys = cfg.getRange(1, 1, Math.max(cfg.getLastRow(), 1), 1).getValues().map(function (r) { return r[0]; });
   CFG_ROWS.forEach(function (r) { if (keys.indexOf(r[0]) < 0) cfg.appendRow(r); });
   if (!cfgGet_('MA_BI_MAT')) cfgSet_('MA_BI_MAT', Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase());
+  const vpc = ss.getSheetByName(SH.VPC);
+  if (vpc.getLastRow() < 2) VPC_ROWS.forEach(function (r) { vpc.appendRow(r); });
+}
+
+/* ---------------- Văn phong chung của đơn vị (tab VanPhongChung) ---------------- */
+// Người quản trị sửa tab này. Mọi bài MR T viết qua Sheet đều theo các quy tắc và bài mẫu ở đây.
+// Loai = "Quy tắc": một quy tắc mỗi dòng. Loai = "Bài mẫu": dán cả bài vào cột NoiDung (đã bỏ tên người bệnh, ngày, bảng duyệt).
+const VPC_ROWS = [
+  ['Quy tắc', 'Viết thành bài báo sức khỏe hoàn chỉnh: 2 phương án tiêu đề (một gây tò mò, một kiểu trước – sau), sapo 2–3 câu, thân bài có tiêu đề phụ.', 'Sửa, xóa hoặc thêm dòng tùy ý. Thêm dòng Loai = "Bài mẫu" và dán cả bài vào cột NoiDung để MR T học giọng văn.'],
+  ['Quy tắc', 'Gọi người bệnh theo giới và tuổi (VD: "anh 45 tuổi", "bé trai 11 tuổi"); không nêu tên, chữ cái tên hay ngày cụ thể.', ''],
+  ['Quy tắc', 'Lần đầu giới thiệu bác sĩ đủ học hàm, học vị, chuyên khoa; các lần sau gọi "BS.<tên>".', ''],
+  ['Quy tắc', 'Lời bác sĩ đặt trong ngoặc kép, sau "BS.<tên> cho biết:" hoặc "BS.<tên> khuyến cáo:".', ''],
+  ['Quy tắc', 'Có một phần giáo dục: bệnh là gì, triệu chứng, dễ nhầm với bệnh gì, nguy cơ nếu để muộn.', ''],
+  ['Quy tắc', 'Kết bài nêu dấu hiệu nên đi khám sớm. Không kêu gọi liên hệ, không hotline, không tên bệnh viện, không lời khen cơ sở.', ''],
+  ['Quy tắc', 'Giọng trang trọng nhưng ấm áp, dễ hiểu với người dân; có thể dùng hình ảnh so sánh đặt trong ngoặc kép (VD: "thủ phạm âm thầm").', '']
+];
+function vpcRead_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SH.VPC);
+  if (!sh) return { rules: [], samples: [] };
+  const rows = table_(SH.VPC).rows.filter(function (r) { return String(r.NoiDung || '').trim(); });
+  return {
+    rules: rows.filter(function (r) { return /quy/i.test(String(r.Loai)); }).map(function (r) { return String(r.NoiDung).trim(); }).slice(0, 30),
+    samples: rows.filter(function (r) { return /m[ẫa]u/i.test(String(r.Loai)); }).map(function (r) { return String(r.NoiDung).trim(); }).slice(0, 3)
+  };
+}
+function vpcSystem_() {
+  const v = vpcRead_();
+  if (!v.rules.length && !v.samples.length) return '';
+  let t = 'Quy chuẩn văn phong BẮT BUỘC của đơn vị, áp dụng cho mọi bài viết. Nếu mâu thuẫn với văn phong riêng của bác sĩ thì theo quy chuẩn này; các quy tắc an toàn, không quảng cáo, không bịa dữ kiện vẫn luôn được ưu tiên cao nhất.';
+  if (v.rules.length) t += '\n\nQuy tắc:\n' + v.rules.map(function (r, i) { return (i + 1) + '. ' + r; }).join('\n');
+  if (v.samples.length) t += '\n\nBài mẫu của đơn vị, CHỈ để học cấu trúc và giọng văn; không chép câu chữ, số liệu, tên người, tên cơ sở hay chi tiết ca:\n' +
+    v.samples.map(function (x, i) { return '<bai_mau_don_vi so="' + (i + 1) + '">\n' + x.slice(0, 3000) + '\n</bai_mau_don_vi>'; }).join('\n');
+  return t;
 }
 
 function caiDat() {
@@ -156,7 +190,7 @@ function api(token, action, p) {
   if (!secret || String(token || '') !== secret) throw new Error('Sai mã bí mật');
   p = p || {};
   switch (action) {
-    case 'ping': return { ok: true, donVi: cfgGet_('TEN_DON_VI') || '', coClaude: !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY') };
+    case 'ping': return { ok: true, donVi: cfgGet_('TEN_DON_VI') || '', coClaude: !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY'), vpc: (function () { const v = vpcRead_(); return { rules: v.rules.length, samples: v.samples.length }; })() };
     case 'createCase': return createCase_(p);
     case 'saveConsent': return saveConsent_(p);
     case 'uploadImage': return uploadImage_(p);
@@ -411,6 +445,8 @@ function claude_(p) {
     fallbacks: 'default',
     messages: [{ role: 'user', content: content }]
   };
+  const sys = vpcSystem_();
+  if (sys) body.system = sys;
   const res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' },

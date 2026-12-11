@@ -46,6 +46,7 @@ Mỗi lần sửa code: **Deploy > Manage deployments > ✏️ > Version: New ve
 | Ai làm gì, lúc nào | Tab NhatKy | Người được chia sẻ Sheet |
 | Bài cũ của bác sĩ (học văn phong) | Tab VanPhong (Code.gs tự tạo khi cần) và trình duyệt | Người được chia sẻ Sheet |
 | Bài đã duyệt (tổng hợp văn phong) | Drive: thư mục BaiDaDuyet/<Tên bác sĩ>/<Mã ca>.txt, kèm một dòng trong tab VanPhong | Người được chia sẻ thư mục |
+| Văn phong chung của đơn vị (quy tắc + bài mẫu) | Tab VanPhongChung, người quản trị sửa; áp dụng cho mọi bài MR T viết qua Sheet | Người được chia sẻ Sheet |
 | Gửi Claude ở bước 5 | Tóm tắt không tên, không mã ca; ảnh ẩn danh chỉ khi người bệnh đồng ý cho AI (Sheet kiểm lại) | Anthropic API |
 
 Ảnh gốc không bao giờ rời điện thoại: app vẽ lại ảnh (xoá EXIF/GPS) và che xong mới gửi lên.
