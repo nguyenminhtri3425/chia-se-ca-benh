@@ -31,7 +31,7 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
 - Không đưa mã bí mật (MA_BI_MAT), link `/exec` hay thông tin bệnh nhân lên GitHub.
 
 **Việc còn dở**
-- **Ưu tiên:** làm lại app cho người dùng là MKT, theo `skill/viet-bai-ca-benh/SKILL.md`, sau khi chốt vấn đề với bác sĩ.
+- **Ưu tiên:** làm lại app cho người dùng là MKT, theo `skill/chia-se-ca-benh/SKILL.md`, sau khi chốt vấn đề với bác sĩ.
 - Link `/exec` trên Google Sheet: bấm "Tạo ca mới" và "Giới thiệu" không phản hồi (Chrome và Edge). Bản xem thử thì chạy bình thường.
 - Đang chờ bạn gửi:
   - danh sách file trong Apps Script;
@@ -51,7 +51,7 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
 Không đổi app.
 
 - Bác sĩ góp ý: *"App không sai, mục đích dùng sai."* Người dùng chính là **team marketing**, không phải bác sĩ. Bác sĩ chỉ cung cấp tư liệu và duyệt chuyên môn.
-- Thêm `skill/viet-bai-ca-benh/SKILL.md`, gồm:
+- Thêm `skill/chia-se-ca-benh/SKILL.md`, gồm:
   - bảng tổng quan 18 mô hình đã tham khảo (nguồn gốc, ý vay mượn, khâu dùng, đã có hay kế hoạch);
   - ghi chú theo nền tảng (web/báo, Facebook, TikTok/Reels, YouTube, Zalo OA);
   - quy trình 4 khâu: kiểm tra đủ điều kiện → viết → tự phản biện (rubric 8 tiêu chí) → kết quả.

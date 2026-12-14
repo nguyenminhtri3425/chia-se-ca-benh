@@ -1,9 +1,9 @@
 ---
-name: viet-bai-ca-benh
+name: chia-se-ca-benh
 description: Biến một ca bệnh (đã có đồng ý, ảnh đã ẩn danh) thành bài đăng giáo dục sức khỏe cho bệnh viện theo style của team marketing. Kiểm tra ca đủ điều kiện lên bài chưa, viết hook – bố cục – hình ảnh theo từng nền tảng, rồi tự phản biện và viết lại trước khi trình duyệt. Dùng khi người dùng gửi tư liệu ca bệnh (ảnh, chẩn đoán, điều trị, kết quả, lời bác sĩ) và muốn có bài fanpage, bài báo, kịch bản video ngắn.
 ---
 
-# Viết bài ca bệnh · bảng tổng quan và quy trình
+# Chia sẻ ca bệnh · bảng tổng quan mô hình và quy trình viết bài
 
 > Phiên bản 0.1 · 14/12/2026 · dự án **Chia sẻ ca bệnh** (repo `chia-se-ca-benh`). Không dùng chung với dự án quầy gọi món.
 
@@ -141,6 +141,6 @@ Chấm bản nháp theo bảng dưới, mỗi tiêu chí 1–5 điểm, **có l�
 
 ## 5. Dùng skill này thế nào
 
-- **Trên claude.ai:** nén thư mục `viet-bai-ca-benh` thành file `.zip`, rồi tải lên ở phần Skills trong Cài đặt (tên mục có thể khác theo phiên bản). Sau đó trong chat, gửi tư liệu ca và nói "viết bài ca bệnh cho fanpage".
+- **Trên claude.ai:** dùng file `chia-se-ca-benh-skill.zip` (thư mục `chia-se-ca-benh` chứa `SKILL.md`), rồi tải lên ở phần Skills trong Cài đặt (tên mục có thể khác theo phiên bản). Sau đó trong chat, gửi tư liệu ca và nói "viết bài ca bệnh cho fanpage".
 - **Trong app Ca bệnh an toàn:** các bảng ở mục 1–3 là bản thiết kế cho bản làm lại dành cho MKT.
 - **Cập nhật:** khi đổi quy tắc, tăng số phiên bản ở đầu file và ghi vào `NHAT-KY-CAP-NHAT.md`.
