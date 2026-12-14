@@ -31,6 +31,7 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
 - Không đưa mã bí mật (MA_BI_MAT), link `/exec` hay thông tin bệnh nhân lên GitHub.
 
 **Việc còn dở**
+- **Ưu tiên:** làm lại app cho người dùng là MKT, theo `skill/viet-bai-ca-benh/SKILL.md`, sau khi chốt vấn đề với bác sĩ.
 - Link `/exec` trên Google Sheet: bấm "Tạo ca mới" và "Giới thiệu" không phản hồi (Chrome và Edge). Bản xem thử thì chạy bình thường.
 - Đang chờ bạn gửi:
   - danh sách file trong Apps Script;
@@ -44,6 +45,18 @@ Phần này để lần sau trò chuyện khỏi nhầm với dự án khác.
 - Trên Drive, ngoài 3 tệp chính, app tự tạo các thư mục con ChuKy, AnhAnDanh, BaiDaDuyet. Đó là dữ liệu của app, không phải tệp thừa.
 
 ---
+
+## Tài liệu · 14/12/2026 · Xác định lại vấn đề và SKILL.md
+
+Không đổi app.
+
+- Bác sĩ góp ý: *"App không sai, mục đích dùng sai."* Người dùng chính là **team marketing**, không phải bác sĩ. Bác sĩ chỉ cung cấp tư liệu và duyệt chuyên môn.
+- Thêm `skill/viet-bai-ca-benh/SKILL.md`, gồm:
+  - bảng tổng quan 18 mô hình đã tham khảo (nguồn gốc, ý vay mượn, khâu dùng, đã có hay kế hoạch);
+  - ghi chú theo nền tảng (web/báo, Facebook, TikTok/Reels, YouTube, Zalo OA);
+  - quy trình 4 khâu: kiểm tra đủ điều kiện → viết → tự phản biện (rubric 8 tiêu chí) → kết quả.
+- File viết theo định dạng skill của Claude: nén thư mục rồi tải lên claude.ai để dùng trực tiếp.
+- Bước tiếp theo: cafe với bác sĩ để lấy **lý do bài từng bị trả**, thay vào rubric; rồi mới làm lại app cho MKT.
 
 ## 0.4.1 · 11/12/2026
 
